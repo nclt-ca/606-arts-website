@@ -187,6 +187,27 @@ a:hover {
   line-height: 1.5;
 }
 
+.hero-donate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2rem;
+  padding: 1rem 3rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.25rem;
+  background: #ff00a8;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.hero-donate:hover {
+  background: #ff66cb;
+  color: var(--ink);
+}
+
 .home-intro {
   padding-block: clamp(3rem, 7vw, 5rem);
 }

@@ -5,6 +5,7 @@
         {{ with .Params.hero.location }}<p class="hero-location">{{ . }}</p>{{ end }}
         <h1 class="hero-title" id="page-title">{{ .Params.hero.title | default .Title }}</h1>
         {{ with .Params.hero.subtitle }}<p class="hero-description">{{ . }}</p>{{ end }}
+        <a class="hero-donate" href="{{ "/donate" | relURL }}">Donate</a>
       </div>
     </div>
   </section>
