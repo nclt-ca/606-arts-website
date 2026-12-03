@@ -1,6 +1,6 @@
 # 606 Art Space website
 
-Hugo website for `606arts.ca`, using the NCLT site's warm off-white palette, large centred hero, minimal top navigation, and shared page layout. It is not a final 606 identity.
+Hugo website for `606arts.ca`, using 606's brand colours, a large centred hero, minimal top navigation, and shared page layout. The draft logo is deliberately not used; the site name remains plain text.
 
 The homepage introduces the space and links to three editable pages: About, Organisations, and Find us. Copy is adapted from the existing public NCLT source at `../website/content/606.md`; its claims have not been independently reverified. No opening hours, contact addresses, additional tenants, or programmes have been invented.
 
@@ -68,9 +68,19 @@ Add `/your-page` to `featured_pages` in `content/_index.md` if it should have a 
 - `layouts/home.html`: hero, introduction, and featured page cards.
 - `layouts/_default/single.html`: shared inner-page title, summary, and body.
 - `layouts/_partials/footer.html`: site name, location, and steward link.
-- `assets/scss/main.scss`: NCLT-derived palette, typography, spacing, and responsive layout.
+- `assets/scss/main.scss`: 606 palette, typography, spacing, and responsive layout.
 
 The small-screen menu wraps and stays visible. It needs no JavaScript. Stylesheets are served locally, with no third-party runtime requests, photos, forms, or CMS scripts.
+
+### Brand implementation
+
+The 606 brand guidelines specify burgundy `#6d1627`, pink `#e797c1`, lavender `#b7b8dd`, orange `#ef4523`, and yellow-green `#dfe459`. Burgundy is the text colour on white and the lighter brand backgrounds; orange is decorative only. These text/background pairs exceed WCAG AA's 4.5:1 minimum for normal text.
+
+The specified typeface is **Area Normal Semibold**, with **+75 tracking** in the sample identity text (mapped to `0.075em` for the plain-text site name and prominent labels). The guidelines do not define body typography. No licensed webfont files or embed code have been supplied. Matt approved **Arial for this preview**, so the CSS explicitly uses Arial rather than Area Normal, even if Area Normal is installed locally. The preview does **not** reproduce the specified typeface. Obtain a licensed webfont or approved embed before treating typography as complete; do not extract fonts from the supplied PDFs or Illustrator files.
+
+Per Matt's direction, do not use the work-in-progress logo, outlined wordmark, or geometric artwork. Original branding documents remain outside this public repository.
+
+The Donate button is intentionally hidden until a working donation destination is confirmed. Its brand styles remain available for reintroducing it later.
 
 ## Deployment
 

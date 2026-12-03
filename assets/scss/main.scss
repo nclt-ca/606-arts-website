@@ -1,25 +1,28 @@
-/* NCLT's warm off-white palette, generous hero, and minimal top navigation.
-   Bootstrap CSS is served locally before these overrides. */
+/* 606's brand colours, without the work-in-progress logo.
+   Arial is approved for this preview while Area Normal's webfont licence
+   is resolved. Do not extract embedded fonts from the brand documents. */
 :root {
-  --ink: #000000;
-  --fog: #fafaf8;
+  --burgundy: #6d1627;
+  --pink: #e797c1;
+  --lavender: #b7b8dd;
+  --orange: #ef4523;
+  --yellow-green: #dfe459;
   --paper: #ffffff;
-  --mid-gray: #d8d8d4;
-  --muted: #555555;
-  --accent: #e3e8da;
-  --focus: #667151;
+  --ink: var(--burgundy);
+  --focus: var(--burgundy);
+  --font-brand: Arial, sans-serif;
 
   color-scheme: light;
-  --bs-body-bg: var(--fog);
+  --bs-body-bg: var(--paper);
   --bs-body-color: var(--ink);
-  --bs-border-color: var(--mid-gray);
+  --bs-border-color: var(--burgundy);
   --bs-link-color: var(--ink);
-  --bs-link-hover-color: var(--muted);
-  --bs-primary: var(--ink);
+  --bs-link-hover-color: var(--ink);
+  --bs-primary: var(--burgundy);
 }
 
 html {
-  background: var(--fog);
+  background: var(--paper);
 }
 
 body {
@@ -27,10 +30,9 @@ body {
   flex-direction: column;
   min-height: 100vh;
   margin: 0;
-  background: var(--fog);
+  background: var(--paper);
   color: var(--ink);
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-brand);
   font-size: 1.125rem;
   line-height: 1.7;
   text-rendering: optimizeLegibility;
@@ -47,16 +49,16 @@ main:focus {
 
 .site-container {
   width: calc(100% - 3rem);
-  max-width: 960px;
+  max-width: 1080px;
   margin-inline: auto;
 }
 
 h1,
 h2,
 h3 {
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.015em;
   text-wrap: balance;
 }
 
@@ -88,21 +90,22 @@ li + li {
 a {
   color: var(--ink);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  text-underline-offset: 0.2em;
 }
 
 a:hover {
-  color: var(--muted);
+  color: var(--ink);
   text-decoration-thickness: 2px;
 }
 
 :focus-visible {
   outline: 3px solid var(--focus);
-  outline-offset: 4px;
+  outline-offset: 5px;
 }
 
 .site-header {
-  border-bottom: 1px solid var(--mid-gray);
+  border-top: 6px solid var(--orange);
+  border-bottom: 1px solid var(--burgundy);
 }
 
 .site-nav {
@@ -111,15 +114,18 @@ a:hover {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem 2rem;
-  padding-block: 1.25rem;
+  padding-block: 1.5rem;
 }
 
+/* Plain-text site name, not a substitute or reconstruction of the draft logo.
+   Illustrator's +75 tracking corresponds to 0.075em. */
 .site-brand {
-  font-size: clamp(2.25rem, 5vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.5rem, 3.4vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.075em;
   text-decoration: none;
+  text-transform: uppercase;
 }
 
 .site-menu {
@@ -129,7 +135,8 @@ a:hover {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 1rem;
+  font-size: 0.9375rem;
+  letter-spacing: 0.025em;
 }
 
 .site-menu li {
@@ -141,7 +148,7 @@ a:hover {
   align-items: center;
   min-height: 44px;
   padding-block: 0.5rem;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -153,13 +160,14 @@ a:hover {
 }
 
 .hero-section {
-  border-bottom: 1px solid var(--mid-gray);
+  border-bottom: 1px solid var(--burgundy);
+  background: var(--pink);
 }
 
 .hero-container {
   display: flex;
   justify-content: center;
-  padding: clamp(4rem, 10vw, 8rem) 1.5rem;
+  padding: clamp(4rem, 9vw, 7rem) 1.5rem;
 }
 
 .hero-content {
@@ -168,15 +176,17 @@ a:hover {
 }
 
 .hero-location {
-  margin-bottom: 1.5rem;
-  color: var(--muted);
-  font-size: 1rem;
+  margin-bottom: 2rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
 }
 
 .hero-title {
-  max-width: 18ch;
+  max-width: 19ch;
   margin: 0 auto 1.5rem;
-  font-size: clamp(2.75rem, 7vw, 5rem);
+  font-size: clamp(2.5rem, 6.5vw, 4.75rem);
   line-height: 1.1;
 }
 
@@ -193,20 +203,21 @@ a:hover {
   justify-content: center;
   margin-top: 2rem;
   padding: 0.65rem 2rem;
-  border: 0;
+  border: 2px solid var(--burgundy);
   border-radius: 999px;
-  background: #ff00a8;
-  color: var(--ink);
+  background: var(--burgundy);
+  color: var(--pink);
   font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: 0.075em;
   line-height: 1.2;
   text-decoration: none;
   text-transform: uppercase;
 }
 
 .hero-donate:hover {
-  background: #ff66cb;
-  color: var(--ink);
+  background: var(--yellow-green);
+  color: var(--burgundy);
 }
 
 .home-intro {
@@ -251,11 +262,18 @@ a:hover {
 }
 
 .page-card {
-  border: 1px solid var(--mid-gray);
-  border-top: 4px solid var(--accent);
-  padding: 1.5rem;
-  background: var(--paper);
+  border: 1px solid var(--burgundy);
+  padding: 1.75rem;
+  background: var(--lavender);
   overflow-wrap: break-word;
+}
+
+.page-card:nth-child(3n + 2) {
+  background: var(--yellow-green);
+}
+
+.page-card:nth-child(3n) {
+  background: var(--pink);
 }
 
 .page-card h3 {
@@ -264,7 +282,6 @@ a:hover {
 
 .page-card p {
   margin: 0;
-  color: var(--muted);
   font-size: 1rem;
 }
 
@@ -275,6 +292,8 @@ a:hover {
 .page-header {
   max-width: 65ch;
   margin-bottom: 3rem;
+  border-bottom: 4px solid var(--pink);
+  padding-bottom: 1.5rem;
 }
 
 .page-header h1 {
@@ -282,15 +301,18 @@ a:hover {
 }
 
 .page-description {
-  color: var(--muted);
   font-size: 1.375rem;
 }
 
 .site-footer {
-  border-top: 1px solid var(--mid-gray);
+  --ink: var(--pink);
+  --focus: var(--yellow-green);
+
+  border-top: 6px solid var(--pink);
   padding-block: 2.5rem;
-  color: var(--muted);
-  font-size: 0.9rem;
+  background: var(--burgundy);
+  color: var(--ink);
+  font-size: 0.9375rem;
 }
 
 .footer-content {
@@ -305,8 +327,10 @@ a:hover {
 }
 
 .footer-title {
-  color: var(--ink);
-  font-weight: 700;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
 }
 
 @media (max-width: 48rem) {
@@ -327,10 +351,21 @@ a:hover {
   .site-nav {
     align-items: flex-start;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.5rem;
+    padding-block: 1.25rem;
   }
 
   .site-menu {
     gap: 0.25rem 1.25rem;
+  }
+
+  .hero-container {
+    padding-inline: 1rem;
+  }
+
+  .hero-location {
+    max-width: 30ch;
+    margin-inline: auto;
+    line-height: 1.6;
   }
 }

@@ -23,7 +23,7 @@
 {{ end }}
 
 
-<!-- NCLT branding overrides Bootstrap. -->
+<!-- 606 colour and typography styles; no draft logo artwork is used. -->
 {{ with resources.Get "scss/main.scss" }}
   {{ $opts := dict "transpiler" "libsass" "outputStyle" "expanded" "targetPath" "css/main.css" }}
   {{ with . | css.Sass $opts | minify | fingerprint }}
