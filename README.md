@@ -4,7 +4,7 @@ Hugo website for `606arts.ca`, using 606's brand colours, a large centred hero, 
 
 The homepage introduces the space and links to three editable pages: About, Organisations, and Find us. Copy is adapted from the existing public NCLT source at `../website/content/606.md`; its claims have not been independently reverified. No opening hours, contact addresses, additional tenants, or programmes have been invented.
 
-**Hosting:** GitHub Pages, matching NCLT. Decap remains a later step; its GitHub backend will need an external OAuth service, and editors will need GitHub accounts with repository write access. Netlify hosting is not required.
+**Hosting:** GitHub Pages, matching NCLT. A Pages CMS trial is configured in `.pages.yml` for the existing content files, using its hosted editor and built-in visual text editing. Editors can be invited by email without GitHub accounts. See [the trial setup and save checks](docs/pages-cms.md) before connecting the service or inviting editors. Hosting and deployment are unchanged.
 
 Internal briefs and planning notes are kept locally and excluded from this public repository.
 
@@ -60,7 +60,7 @@ menus:
 
 Add `/your-page` to `featured_pages` in `content/_index.md` if it should have a homepage card. Cards use the linked page's title and description, so editors only update them once. Remove the page's `menus` field if it should not appear in the top menu.
 
-`hugo.toml` contains the site name, fallback metadata, external NCLT menu link, footer steward link, and `params.noindex` guard. The footer reuses the homepage's location. No CMS or `/admin/` is installed yet; these fields are ready to map into Decap collections later.
+`hugo.toml` contains the site name, fallback metadata, external NCLT menu link, footer steward link, and `params.noindex` guard. The footer reuses the homepage's location. Pages CMS exposes the four content files as editing forms; menu settings and `hugo.toml` stay outside the trial's forms. No `/admin/` route or CMS scripts are added to the website. Saves on `main` publish automatically; use `experiment/pages-cms` for the trial.
 
 ## Templates and styling
 

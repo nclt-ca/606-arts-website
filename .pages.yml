@@ -1,0 +1,115 @@
+# Trial on experiment/pages-cms. Saves on main publish the live website.
+settings:
+  content:
+    # Keep menu settings and other values that these forms don't expose.
+    merge: true
+
+components:
+  page_title:
+    label: Page title
+    type: string
+    required: true
+  page_description:
+    label: Short introduction
+    type: text
+    description: Shown below the page title and on its homepage card.
+  page_body:
+    label: Page text
+    type: rich-text
+    description: Use headings, lists, and links. Leave existing source notes in place.
+    options:
+      # Images aren't part of the current site design.
+      media: false
+
+content:
+  - name: homepage
+    label: Homepage
+    type: file
+    path: content/_index.md
+    operations: false
+    fields:
+      - name: title
+        label: Browser title
+        type: string
+        required: true
+        description: Used in the browser tab, not the large homepage heading.
+      - name: description
+        label: Page description
+        type: text
+        description: A short summary for search engines and link previews.
+      - name: hero
+        label: Welcome banner
+        type: object
+        fields:
+          - name: title
+            label: Main heading
+            type: string
+            required: true
+          - name: subtitle
+            label: Supporting sentence
+            type: text
+          - name: location
+            label: Address
+            type: string
+            description: Also shown in the footer on every page.
+      - name: intro_title
+        label: Introduction heading
+        type: string
+      - name: body
+        component: page_body
+        label: Introduction text
+      - name: featured_title
+        label: Page cards heading
+        type: string
+      - name: featured_pages
+        label: Page cards
+        type: select
+        list: true
+        description: Choose and reorder the pages shown below the introduction.
+        options:
+          values:
+            - value: /about
+              label: About
+            - value: /organisations
+              label: Organisations
+            - value: /visit
+              label: Find us
+
+  - name: about
+    label: About
+    type: file
+    path: content/about.md
+    operations: false
+    fields:
+      - name: title
+        component: page_title
+      - name: description
+        component: page_description
+      - name: body
+        component: page_body
+
+  - name: organisations
+    label: Organisations
+    type: file
+    path: content/organisations.md
+    operations: false
+    fields:
+      - name: title
+        component: page_title
+      - name: description
+        component: page_description
+      - name: body
+        component: page_body
+
+  - name: visit
+    label: Find us
+    type: file
+    path: content/visit.md
+    operations: false
+    fields:
+      - name: title
+        component: page_title
+      - name: description
+        component: page_description
+      - name: body
+        component: page_body
