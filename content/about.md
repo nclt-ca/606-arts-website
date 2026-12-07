@@ -1,12 +1,13 @@
 ---
-title: "About 606"
-description: "A shared arts and community space in the former Kootenay School of the Arts building."
 menus:
   main:
-    name: "About"
+    name: About
     weight: 10
+title: About 606
+description: >-
+  A shared arts and community space in the former Kootenay School of the Arts
+  building.
 ---
-
 606 Art Space brings arts, culture, education, and community together at 606 Victoria Street in downtown Nelson.
 
 ## A community-led strategy
@@ -22,5 +23,3 @@ The building is shared by independent organisations, each with its own identity,
 [Meet the organisations at 606](/organisations/).
 
 Interested in visiting or becoming a tenant? Our [Find us page](/visit/) has the address and contact details.
-
-<!-- Source: adapted from ../website/content/606.md; claims have not been independently reverified. -->
