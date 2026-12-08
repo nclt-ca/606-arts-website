@@ -4,7 +4,7 @@ Hugo website for `606arts.ca`, using 606's brand colours, a large centred hero, 
 
 The homepage introduces the space and links to three editable pages: About, Organisations, and Find us. Copy is adapted from the existing public NCLT source at `../website/content/606.md`; its claims have not been independently reverified. No opening hours, contact addresses, additional tenants, or programmes have been invented.
 
-**Hosting:** GitHub Pages, matching NCLT. A Pages CMS trial is configured in `.pages.yml` for the existing content files, using its hosted editor and built-in visual text editing. Editors can be invited by email without GitHub accounts. See [the trial setup and save checks](docs/pages-cms.md) before connecting the service or inviting editors. Hosting and deployment are unchanged.
+**Hosting:** GitHub Pages, matching NCLT. Pages CMS is configured in `.pages.yml` for the existing content files, using its free hosted editor and built-in formatted-text editing. Editors can be invited by email without GitHub accounts. Editors work on **`main`**; each save triggers the build and publishes automatically if checks pass. See [the editing and publishing guide](docs/pages-cms.md). No draft approval or hosted preview is configured.
 
 Internal briefs and planning notes are kept locally and excluded from this public repository.
 
@@ -60,7 +60,7 @@ menus:
 
 Add `/your-page` to `featured_pages` in `content/_index.md` if it should have a homepage card. Cards use the linked page's title and description, so editors only update them once. Remove the page's `menus` field if it should not appear in the top menu.
 
-`hugo.toml` contains the site name, fallback metadata, external NCLT menu link, footer steward link, and `params.noindex` guard. The footer reuses the homepage's location. Pages CMS exposes the four content files as editing forms; menu settings and `hugo.toml` stay outside the trial's forms. No `/admin/` route or CMS scripts are added to the website. Saves on `main` publish automatically; use `experiment/pages-cms` for the trial.
+`hugo.toml` contains the site name, fallback metadata, external NCLT menu link, footer steward link, and `params.noindex` guard. The footer reuses the homepage's location. Pages CMS exposes the four content files as editing forms; menu settings and `hugo.toml` stay outside the forms. No `/admin/` route or CMS scripts are added to the website. Use **`main`** in Pages CMS: saves publish automatically after a successful build.
 
 ## Templates and styling
 
@@ -88,7 +88,7 @@ Repository: <https://github.com/nclt-ca/606-arts-website>
 
 Pushes to `main` trigger `.github/workflows/gh-pages.yaml`: build with Hugo Extended 0.152.2, check the generated pages, upload a Pages artifact, and deploy through GitHub Actions. Manual workflow runs are also supported. This follows the NCLT website's deployment pattern, with a pinned Hugo version and an updated checkout action.
 
-GitHub Pages uses **GitHub Actions** as its source and **606arts.ca** as its custom domain. DNSimple records and HTTPS setup are documented in [docs/deployment.md](docs/deployment.md).
+GitHub Pages uses **GitHub Actions** as its source and **606arts.ca** as its custom domain. Domain registration remains at DNSimple; DNS hosting is on Cloudflare's NCLT account on the Free plan. The nameserver change, propagation status, records, and HTTPS checks are documented in [docs/deployment.md](docs/deployment.md).
 
 ## Indexing guard and source boundaries
 

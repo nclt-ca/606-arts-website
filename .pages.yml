@@ -1,4 +1,4 @@
-# Trial on experiment/pages-cms. Saves on main publish the live website.
+# Edit on main. Each save triggers publication to the live website.
 settings:
   content:
     # Keep menu settings and other values that these forms don't expose.
