@@ -28,6 +28,7 @@ Local output goes to `public/`. Pushes to `main` deploy automatically via GitHub
 npm ci
 npm run format:check
 python3 scripts/check_site.py
+python3 scripts/test_organisations.py
 ```
 
 Run the content checks after building. `npm run dev` and `npm run build` also wrap Hugo, but need the correct `hugo` binary on your PATH. There is no `justfile`.
@@ -40,10 +41,12 @@ All page copy lives in Markdown, not templates:
 | -------------------------- | --------------------------------------------------------------------------------------------------------- |
 | `content/_index.md`        | Hero title, subtitle and location; introduction heading and body; featured section heading and page order |
 | `content/about.md`         | About 606 and NCLT’s role                                                                                 |
-| `content/organisations.md` | Organisation names and links                                                                              |
+| `content/organisations.md` | Introduction, ordered organisation list (names, websites, descriptions), and closing text                 |
 | `content/visit.md`         | Location and visitor information                                                                          |
 
 Each inner page has a `title`, `description`, and Markdown body. The description appears beneath its page title and in its homepage card. `menus.main.name` controls its top-menu label; `menus.main.weight` controls order. Hugo marks the current page in the navigation.
+
+On the Organisations page, the Markdown body is the introduction. The `organisations` front matter list stores each organisation's `name`, `website`, and optional plain-text `description`; `closing_text` stores the Markdown below the list. Pages CMS lets editors add, remove, and reorder these entries without editing Markdown sections. `type: organisations` selects the dedicated list template and is preserved by the CMS's merge setting. Site checks validate the list structure rather than requiring particular tenants or URLs, so editorial changes do not break publication.
 
 To add a page, create `content/your-page.md` with this front matter and a Markdown body:
 
@@ -67,6 +70,7 @@ Add `/your-page` to `featured_pages` in `content/_index.md` if it should have a 
 - `layouts/baseof.html`: shared navigation, skip link, main landmark, and footer.
 - `layouts/home.html`: hero, introduction, and featured page cards.
 - `layouts/_default/single.html`: shared inner-page title, summary, and body.
+- `layouts/organisations/single.html`: organisation list between editable introductory and closing text.
 - `layouts/_partials/footer.html`: site name, location, and steward link.
 - `assets/scss/main.scss`: 606 palette, typography, spacing, and responsive layout.
 

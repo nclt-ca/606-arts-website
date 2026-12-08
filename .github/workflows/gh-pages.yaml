@@ -44,6 +44,9 @@ jobs:
       - name: Check generated site
         run: python3 scripts/check_site.py
 
+      - name: Test editable organisation lists
+        run: python3 scripts/test_organisations.py
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

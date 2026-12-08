@@ -100,6 +100,35 @@ content:
         component: page_description
       - name: body
         component: page_body
+        label: Introduction text
+      - name: organisations
+        label: Organisations
+        type: object
+        description: Add, edit, remove, and reorder the organisations shown on this page.
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: name
+            label: Organisation name
+            type: string
+            required: true
+          - name: website
+            label: Website
+            type: string
+            required: true
+            description: The full website address, starting with https:// or http://.
+            pattern:
+              regex: '^https?://[^\s]+$'
+              message: Enter a full website address starting with https:// or http://.
+          - name: description
+            label: Description
+            type: text
+            description: Optional text shown after the website link.
+      - name: closing_text
+        component: page_body
+        label: Closing text
 
   - name: visit
     label: Find us

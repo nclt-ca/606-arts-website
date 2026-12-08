@@ -19,7 +19,16 @@ No draft branch, preview website, or paid branch restrictions are configured. Sa
 The repository's `.pages.yml` exposes four existing pages:
 
 - **Homepage:** browser title, description, welcome banner, introduction, and page cards. Cards can be reordered; their titles and descriptions come from the linked pages.
-- **About**, **Organisations**, and **Find us:** title, short introduction, and page text.
+- **About** and **Find us:** title, short introduction, and page text.
+- **Organisations:** title, short introduction, introductory text, an editable organisation list, and closing text.
+
+### Edit the organisation list
+
+Open **Organisations** on `main`. Expand an item to edit its **Organisation name**, **Website**, and optional **Description**. Descriptions are plain text shown after the website link. Website addresses must start with `https://` or `http://`.
+
+Use the list controls to add organisations, remove them, or change their order. The order in the editor is the order on the website. Edit the **Introduction text** and **Closing text** separately from the list. Choose **Save** to publish all of the page's changes together.
+
+The two existing organisations have been carried over without changing their names, links, or visible wording. Adding and removing list items is allowed; deleting the page itself is still disabled.
 
 Page text uses Pages CMS's built-in formatted-text editor and is saved as Markdown. It does **not** show the page with the website's layout and styling. Its **Source** mode shows the Markdown directly. Remaining source comments should be left in place unless deliberately removing them.
 
@@ -50,6 +59,7 @@ For local checks after bringing saved changes into the checkout without overwrit
 ```sh
 hugo --minify
 python3 scripts/check_site.py
+python3 scripts/test_organisations.py
 ```
 
 Use `hugo server --bind 127.0.0.1` to inspect pages locally. Local previews do not change the publication workflow for editors.

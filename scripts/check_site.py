@@ -84,8 +84,19 @@ for path in paths:
             assert unquote(url.fragment) in target_ids, f"{path}: broken fragment {attrs['href']}"
 
 organisations = Page(root / "organisations/index.html")
-for url in ["https://ksarts.ca/", "https://www.nearsidearts.org/"]:
-    assert any(a.get("href") == url for a in organisations.elements("a")), url
+assert len([a for a in organisations.elements("div")
+            if "organisation-list" in a.get("class", "").split()]) == 1, "Missing organisation list"
+entries = [a for a in organisations.elements("section")
+           if "organisation" in a.get("class", "").split()]
+names = [a for a in organisations.elements("h2")
+         if "organisation-name" in a.get("class", "").split()]
+websites = [a for a in organisations.elements("a")
+            if "organisation-website" in a.get("class", "").split()]
+assert len(entries) == len(names) == len(websites), "Incomplete organisation entries"
+for website in websites:
+    url = urlsplit(website.get("href", ""))
+    assert url.scheme in ("https", "http") and url.netloc, "Invalid organisation website"
+# Names, URLs, order, and list length are editorial choices, not publication guards.
 visit = Page(root / "visit/index.html")
 assert "606 Victoria Street" in " ".join(visit.text)
 assert any(a.get("href") == "mailto:hello@nclt.ca" for a in visit.elements("a")), "Missing space enquiry email"

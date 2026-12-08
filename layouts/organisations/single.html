@@ -1,0 +1,27 @@
+{{ define "main" }}
+  <article class="site-container content-page" aria-labelledby="page-title">
+    <header class="page-header">
+      <h1 id="page-title">{{ .Title }}</h1>
+      {{ with .Description }}<p class="page-description">{{ . }}</p>{{ end }}
+    </header>
+    <div class="prose">
+      {{ .Content }}
+      <div class="organisation-list">
+        {{ range .Params.organisations }}
+          <section class="organisation">
+            <h2 class="organisation-name">{{ .name }}</h2>
+            <p>
+              <a class="organisation-website" href="{{ .website }}">Visit {{ .name }}</a
+              >{{ with .description }}
+                {{ . }}
+              {{ end }}
+            </p>
+          </section>
+        {{ end }}
+      </div>
+      {{ with .Params.closing_text }}
+        {{ . | $.RenderString (dict "display" "block") }}
+      {{ end }}
+    </div>
+  </article>
+{{ end }}
