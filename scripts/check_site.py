@@ -2,6 +2,7 @@
 
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import sys
 from urllib.parse import unquote, urlsplit
 
@@ -38,6 +39,30 @@ root = Path(sys.argv[1] if len(sys.argv) > 1 else "public").resolve()
 required = ["index.html", "about/index.html", "organisations/index.html", "visit/index.html"]
 for name in required:
     assert (root / name).is_file(), f"Missing built page: {name}"
+
+# Check the deployed font files and CSS together, not just the source files.
+stylesheets = [root / urlsplit(link["href"]).path.lstrip("/")
+               for link in Page(root / "index.html").elements("link")
+               if link.get("rel") == "stylesheet" and link.get("href", "").startswith("/css/main.")]
+assert len(stylesheets) == 1, "Expected one linked brand stylesheet"
+css = stylesheets[0].read_text()
+faces = re.findall(r"@font-face\s*\{([^}]+)\}", css)
+for filename, weight, style in [
+    ("Area-Regular.otf", 400, "normal"),
+    ("Area-Semibold.otf", 600, "normal"),
+    ("Area-RegularItalic.otf", 400, "italic"),
+]:
+    font = root / "fonts" / filename
+    assert font.is_file(), f"Missing deployed font: {filename}"
+    assert font.read_bytes()[:4] == b"OTTO", f"Invalid OpenType font: {filename}"
+    matches = [face for face in faces if f"/fonts/{filename}" in face]
+    assert len(matches) == 1, f"Missing or duplicate font declaration: {filename}"
+    face = matches[0]
+    for prop, value in [("font-weight", str(weight)), ("font-style", style),
+                        ("font-display", "swap")]:
+        assert re.search(rf"{prop}\s*:\s*{value}\s*(?:;|$)", face), (filename, prop)
+assert re.search(r'--font-brand\s*:\s*[\'\"]?Area[\'\"]?\s*,\s*Arial\s*,\s*sans-serif', css), \
+    "Area must be the primary font, with Arial and sans-serif fallbacks"
 
 paths = sorted(root.rglob("*.html"))
 for path in paths:

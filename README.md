@@ -74,13 +74,15 @@ Add `/your-page` to `featured_pages` in `content/_index.md` if it should have a 
 - `layouts/_partials/footer.html`: site name, location, and steward link.
 - `assets/scss/main.scss`: 606 palette, typography, spacing, and responsive layout.
 
-The small-screen menu wraps and stays visible. It needs no JavaScript. Stylesheets are served locally, with no third-party runtime requests, photos, forms, or CMS scripts.
+The small-screen menu wraps and stays visible. It needs no JavaScript. Stylesheets and fonts are served locally, with no third-party runtime requests, photos, forms, or CMS scripts.
 
 ### Brand implementation
 
 The 606 brand guidelines specify burgundy `#6d1627`, pink `#e797c1`, lavender `#b7b8dd`, orange `#ef4523`, and yellow-green `#dfe459`. Burgundy is the text colour on white and the lighter brand backgrounds; orange is decorative only. These text/background pairs exceed WCAG AA's 4.5:1 minimum for normal text.
 
-The specified typeface is **Area Normal Semibold**, with **+75 tracking** in the sample identity text (mapped to `0.075em` for the plain-text site name and prominent labels). The guidelines do not define body typography. No licensed webfont files or embed code have been supplied. Matt approved **Arial for this preview**, so the CSS explicitly uses Arial rather than Area Normal, even if Area Normal is installed locally. The preview does **not** reproduce the specified typeface. Obtain a licensed webfont or approved embed before treating typography as complete; do not extract fonts from the supplied PDFs or Illustrator files.
+The specified typeface is **Area Normal Semibold**, with **+75 tracking** in the sample identity text (mapped to `0.075em` for the plain-text site name and prominent labels). The site uses the normal-width **Area** family: Semibold (600) for headings and prominent labels, Regular (400) for body text, and Regular Italic for emphasis. The guidelines do not define body typography; Regular is the site's companion choice.
+
+Kelsy supplied the original OTF files in **606 Arts Space → 606 Branding → Area Font Family** on Google Drive. Matt confirmed permission to embed them on 8 December 2026. The three files are served directly from `static/fonts/` using `@font-face` with `font-display: swap` and Arial as a fallback. No fonts were extracted from brand documents. Retain the files for this site's use; the repository's MIT licence does not apply to these third-party fonts.
 
 Per Matt's direction, do not use the work-in-progress logo, outlined wordmark, or geometric artwork. Original branding documents remain outside this public repository.
 

@@ -1,6 +1,30 @@
-/* 606's brand colours, without the work-in-progress logo.
-   Arial is approved for this preview while Area Normal's webfont licence
-   is resolved. Do not extract embedded fonts from the brand documents. */
+/* Area fonts supplied by Kelsy; Matt confirmed permission to embed them.
+   Use the normal-width family, not the extended or inktrap variants. */
+@font-face {
+  font-family: "Area";
+  src: url("/fonts/Area-Regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Area";
+  src: url("/fonts/Area-Semibold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Area";
+  src: url("/fonts/Area-RegularItalic.otf") format("opentype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* 606's brand colours, without the work-in-progress logo. */
 :root {
   --burgundy: #6d1627;
   --pink: #e797c1;
@@ -10,7 +34,7 @@
   --paper: #ffffff;
   --ink: var(--burgundy);
   --focus: var(--burgundy);
-  --font-brand: Arial, sans-serif;
+  --font-brand: "Area", Arial, sans-serif;
 
   color-scheme: light;
   --bs-body-bg: var(--paper);
