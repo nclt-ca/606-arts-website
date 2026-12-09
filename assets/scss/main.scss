@@ -369,6 +369,24 @@ a:hover {
   margin: 0;
 }
 
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.footer-acknowledgement {
+  flex-basis: 100%;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--pink);
+  padding-top: 1.5rem;
+}
+
+.footer-acknowledgement p {
+  max-width: 85ch;
+}
+
 .footer-title {
   margin-bottom: 0.5rem;
   font-weight: 600;

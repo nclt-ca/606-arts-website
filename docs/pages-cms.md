@@ -4,8 +4,8 @@
 
 ## Edit and publish
 
-1. Sign in to [app.pagescms.org](https://app.pagescms.org).
-2. Open `nclt-ca/606-arts-website` and select **`main`** in the branch menu. If you previously used `experiment/pages-cms`, switch to `main` before editing.
+1. Follow **Edit this site** in the website footer to [open this site in Pages CMS](https://app.pagescms.org/github/nclt-ca/606-arts-website/main). Sign in if prompted.
+2. Check that **`main`** is selected in the branch menu. If you previously used `experiment/pages-cms`, switch to `main` before editing.
 3. Choose **Homepage**, **About**, **Organisations**, **Find us**, **Spaces overview**, or an entry in **Space directory**.
 4. Edit the fields, check your wording and links, and choose **Save**.
 5. Wait for the automatic build and deployment to finish, then check the page at [606arts.ca](https://606arts.ca/). Refresh if you still see the old version.

@@ -14,6 +14,9 @@ class Page(HTMLParser):
         self.text = []
         self.main_nav_links = []
         self.in_main_nav = False
+        self.in_footer = False
+        self.footer_links = []
+        self.footer_text = []
         self.feed(path.read_text())
 
     def handle_starttag(self, tag, attrs):
@@ -23,13 +26,21 @@ class Page(HTMLParser):
             self.in_main_nav = True
         if tag == "a" and self.in_main_nav:
             self.main_nav_links.append(attrs.get("href"))
+        if tag == "footer":
+            self.in_footer = True
+        if tag == "a" and self.in_footer:
+            self.footer_links.append(attrs.get("href"))
 
     def handle_endtag(self, tag):
         if tag == "nav":
             self.in_main_nav = False
+        if tag == "footer":
+            self.in_footer = False
 
     def handle_data(self, data):
         self.text.append(data)
+        if self.in_footer:
+            self.footer_text.append(data)
 
     def elements(self, tag):
         return [attrs for name, attrs in self.tags if name == tag]
@@ -71,6 +82,15 @@ for path in paths:
     assert len(page.elements("h1")) == 1, f"{path}: expected one H1"
     assert len(page.elements("main")) == 1, f"{path}: expected one main landmark"
     assert page.elements("footer"), f"{path}: missing footer"
+    assert "https://app.pagescms.org/github/nclt-ca/606-arts-website/main" in page.footer_links, \
+        f"{path}: missing direct Pages CMS editing link"
+    footer_text = " ".join("".join(page.footer_text).split())
+    assert "Edit this site" in footer_text, f"{path}: missing editor link label"
+    acknowledgement = (
+        "We are committed to decolonization, acknowledging that this land we call home is the "
+        "traditional unceded territory of the Ktunaxa Nation, Sn̓ʕaýckstx (Sinixt) Nation, and Syilx Peoples."
+    )
+    assert acknowledgement in footer_text, f"{path}: missing land acknowledgement or Indigenous spelling"
     assert any(a.get("href") == "#main" for a in page.elements("a")), path
     assert any(n.get("aria-label") == "Main navigation" for n in page.elements("nav")), path
     assert "https://nclt.ca/" not in page.main_nav_links, f"{path}: NCLT is still in the main nav"

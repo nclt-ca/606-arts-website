@@ -3,7 +3,20 @@
     <p class="footer-title">{{ site.Title }}</p>
     {{ with site.Home.Params.hero.location }}<p>{{ . }}</p>{{ end }}
   </div>
-  {{ with site.Params.steward }}
-    <p><a href="{{ .url }}">{{ .name }}</a></p>
-  {{ end }}
+  <div class="footer-links">
+    {{ with site.Params.steward }}
+      <p><a href="{{ .url }}">{{ .name }}</a></p>
+    {{ end }}
+    <p>
+      <a href="https://app.pagescms.org/github/nclt-ca/606-arts-website/main">Edit this site</a>
+    </p>
+  </div>
+  <div class="footer-acknowledgement">
+    {{/* Wording: https://nclt.ca/; Sinixt spelling: https://oxygenartcentre.org/ */}}
+    <p>
+      We are committed to decolonization, acknowledging that this land we call home is the
+      traditional unceded territory of the Ktunaxa Nation, Sn̓ʕaýckstx (Sinixt) Nation, and Syilx
+      Peoples.
+    </p>
+  </div>
 </div>
