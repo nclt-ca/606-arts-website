@@ -167,22 +167,6 @@
         No spaces match those filters. Try another floor or rental type.
       </p>
     </section>
-
-    <section class="spaces-atmosphere" aria-labelledby="atmosphere-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Around 606</p>
-          <h2 id="atmosphere-title">A place for making.</h2>
-        </div>
-        <p>A glimpse inside the building—not photos of a specific rental.</p>
-      </div>
-      <div class="atmosphere-grid">
-        {{ partial "space-photo.html" (dict "photo" (dict "image" "images/spaces/courtyard.webp" "alt" "Brick walls and timber structures around the covered courtyard at 606." "caption" "Around the courtyard")) }}
-        {{ partial "space-photo.html" (dict "photo" (dict "image" "images/spaces/textiles.webp" "alt" "A rainbow of yarn arranged on a wall beside a studio window and spinning wheels." "caption" "Colour and craft")) }}
-        {{ partial "space-photo.html" (dict "photo" (dict "image" "images/spaces/looms.webp" "alt" "Wooden weaving looms in a studio at 606 Art Space." "caption" "Space to make")) }}
-      </div>
-      <p class="photo-credit">Photos: Rheagan McLade. Individual room photos are being matched.</p>
-    </section>
   </div>
   {{ with resources.Get "js/spaces.js" | minify | fingerprint }}
     <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>

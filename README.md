@@ -103,7 +103,7 @@ The initial draft has 30 mapped rooms. Matt confirmed 106, 107, 108 and 110 as a
 
 Names and descriptions are draft adaptations of the physical space inventory. Precise areas and access/electrical specifications are deliberately omitted where sources conflict or have not been checked. Service/circulation areas are not listings. The disputed 304A/304B studio is held out of the initial directory until its numbering is resolved; other unmapped areas can be added after review.
 
-Room photos are not guessed: `photos: []` displays a clearly labelled placeholder until a match is confirmed. Each photo entry has `image` (under `assets/`, e.g. `images/spaces/room-311.webp`), `alt`, optional `caption` and `credit`. JPEG, PNG and WebP are accepted and resized locally by Hugo. Shared-building photographs are labelled separately on the overview. Source and map preparation details are in [the space directory guide](docs/spaces.md).
+Room photos are not guessed: `photos: []` displays a clearly labelled placeholder until a match is confirmed. Each photo entry has `image` (under `assets/`, e.g. `images/spaces/room-311.webp`), `alt`, optional `caption` and `credit`. JPEG, PNG and WebP are accepted and resized locally by Hugo. Source and map preparation details are in [the space directory guide](docs/spaces.md).
 
 ## Deployment
 

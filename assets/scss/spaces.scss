@@ -295,8 +295,7 @@
   }
 }
 
-.space-directory,
-.spaces-atmosphere {
+.space-directory {
   margin-top: 4rem;
   scroll-margin-top: 2rem;
 }
@@ -434,12 +433,6 @@
   padding: 2rem;
 }
 
-.atmosphere-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
 .space-photo {
   margin: 0;
 
@@ -453,12 +446,6 @@
     padding-top: 0.65rem;
     font-size: 0.875rem;
   }
-}
-
-.atmosphere-grid img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
 }
 
 .photo-credit {
@@ -625,8 +612,7 @@
     padding: 1rem;
   }
 
-  .space-grid,
-  .atmosphere-grid {
+  .space-grid {
     grid-template-columns: 1fr;
   }
 

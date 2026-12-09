@@ -80,6 +80,14 @@ class SpaceTests(unittest.TestCase):
                                     for a in page.elements("a")))
         self.assertFalse(overview.elements("form"), "No booking form in the directory")
 
+    def test_overview_has_no_building_photo_section(self):
+        output, _ = self.build()
+        overview = Page(output / "spaces/index.html")
+        self.assertFalse(overview.elements("section", "spaces-atmosphere"))
+        self.assertFalse(overview.elements("img"))
+        self.assertNotIn("Around 606", " ".join(overview.text))
+        self.assertNotIn("A place for making.", " ".join(overview.text))
+
     def test_summary_links_filter_available_spaces_by_rental_type(self):
         output, _ = self.build()
         overview = Page(output / "spaces/index.html")

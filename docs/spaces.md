@@ -28,7 +28,7 @@ Matt's direct availability and rental-type instructions override contradictory s
 
 ## Photos
 
-Shared-building photographs on the overview show the building's atmosphere, not any specific available room. Room pages deliberately show placeholders until a match is confirmed.
+The overview has no building-photo gallery. Room pages deliberately show placeholders until a match is confirmed.
 
 A room's photo entries look like:
 
@@ -42,7 +42,7 @@ photos:
 
 Images live under `assets/`, not `static/`. The Pages CMS media library saves paths under `images/spaces/`. Hugo generates local 640px and 1200px WebP versions with explicit dimensions. JPEG, PNG and WebP originals are supported. Alt text and an existing image are required; invalid references fail the build rather than silently hiding a room photograph. Assignments can be added through Pages CMS after room identification using the local contact sheets. Keep photographer credits with assigned images.
 
-The shared-building images are derived from `DSC_…RheaganMcLadePhoto.jpg` files supplied in NCLT's 606 Arts Space photo collection. Visible credit is **Rheagan McLade**. The source collection remains outside the repository; no full photo archive or private Drive indexes are deployed.
+The retained sample images are derived from `DSC_…RheaganMcLadePhoto.jpg` files supplied in NCLT's 606 Arts Space photo collection. They are not displayed on the overview. Credit **Rheagan McLade** if they are used after room matching. The source collection remains outside the repository; no full photo archive or private Drive indexes are deployed.
 
 ## Floor-plan assets
 
