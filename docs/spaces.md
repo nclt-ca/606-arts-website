@@ -20,7 +20,7 @@ The three floor controls and directory filters are progressive enhancements. Wit
 
 ## Initial inventory decisions
 
-The first draft includes 30 rooms with unambiguous room-number mappings. It excludes service/circulation areas and holds the disputed 304A/304B studio out of the directory. The map calls 304A a small IT room and 304B a studio, while the inventory calls 304A a studio. Resolve that identity before adding a link or public listing. Other unmapped rentable areas can be added after their identities and locations are reviewed.
+The directory includes 31 mapped rooms, excluding service/circulation areas. The jewellery studio is confirmed as **304B** by the studio proposals and numbered floor plan: the upper-left room above 304 and immediately left of 305. Matt confirmed it should be shown as rented, not available. It is listed separately from 304 and the small 304A IT room; conditional proposals for neighbouring rooms do not change those rooms' listings. The inventory's conflicting 304A studio label has not been silently corrected. Other unmapped rentable areas can be added after their identities and locations are reviewed.
 
 Descriptions are plain-language adaptations of the supplied inventory's physical-use fields. They are not claims about permitted uses, current equipment condition or accessibility. Exact areas, electrical specifications and independent-entry claims are omitted from this draft. In particular, independent entry is not a wheelchair-accessibility assessment. No tenant names, contacts, prices or private lease data are included.
 

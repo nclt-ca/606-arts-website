@@ -80,6 +80,27 @@ class SpaceTests(unittest.TestCase):
                                     for a in page.elements("a")))
         self.assertFalse(overview.elements("form"), "No booking form in the directory")
 
+    def test_jewellery_room_is_mapped_as_304b_not_the_304a_it_room(self):
+        output, _ = self.build()
+        overview = Page(output / "spaces/index.html")
+        links = [a for a in overview.elements("a", "map-room")
+                 if a["data-room"] == "304B"]
+        self.assertEqual(len(links), 1, "Missing jewellery studio map link")
+        self.assertEqual(links[0]["href"], "/spaces/304b/")
+        detail = Page(output / "spaces/304b/index.html")
+        self.assertEqual([a["data-room"] for a in detail.elements("a", "is-selected")], ["304B"])
+        self.assertFalse(any(a["data-room"] == "304A"
+                             for a in overview.elements("a", "map-room")))
+        upper = next(f for f in json.loads((ROOT / "data/floors.json").read_text())
+                     if f["id"] == "upper")
+        def points(room):
+            return [tuple(map(int, point.split(",")))
+                    for point in upper["rooms"][room]["points"].split()]
+
+        jewellery = points("304B")
+        self.assertLess(max(x for x, _ in jewellery), min(x for x, _ in points("305")))
+        self.assertLess(max(y for _, y in jewellery), min(y for _, y in points("304")))
+
     def test_overview_has_no_building_photo_section(self):
         output, _ = self.build()
         overview = Page(output / "spaces/index.html")
