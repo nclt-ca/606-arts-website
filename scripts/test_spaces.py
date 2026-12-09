@@ -62,6 +62,36 @@ class SpaceTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
         return output, result
 
+    def test_main_office_outlines_include_door_side_floor_areas(self):
+        # Coordinates are relative to the cropped main-floor plan. These
+        # points are inside the enclosing walls, not just the old label boxes.
+        floor = next(f for f in json.loads((ROOT / "data/floors.json").read_text())
+                     if f["id"] == "main")
+
+        def contains(points, x, y):
+            vertices = [tuple(map(float, point.split(","))) for point in points.split()]
+            inside = False
+            previous = vertices[-1]
+            for current in vertices:
+                x1, y1 = previous
+                x2, y2 = current
+                if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+                    inside = not inside
+                previous = current
+            return inside
+
+        for x, y, expected in [
+            (660, 750, "221"), (715, 710, "221"),
+            (675, 815, "222"), (675, 855, "222"),
+            (655, 900, "223"),
+            (620, 850, "224"), (590, 900, "224"),
+            (658, 820, None), (655, 850, None),
+        ]:
+            with self.subTest(point=(x, y)):
+                matches = [number for number, geometry in floor["rooms"].items()
+                           if contains(geometry["points"], x, y)]
+                self.assertEqual(matches, [expected] if expected else [])
+
     def test_every_listed_space_has_a_page_and_map_link(self):
         output, _ = self.build()
         overview = Page(output / "spaces/index.html")
