@@ -1,0 +1,71 @@
+# Space directory
+
+The directory is a draft for review, not an online booking system. It includes available and rented spaces, with rental type shown separately. Short-term dates are confirmed by email at `hello@nclt.ca`.
+
+## Content and maps
+
+Each file in `content/spaces/`, except `_index.md`, is a room page. Its filename defines the address; `311.md` becomes `/spaces/311/`. The front matter stores `room`, `name`, `floor`, `rental_status`, `rental_term`, `features`, `photos` and `draft_details`. The body is the room description. The overview, map, cards and room page all read the same room records.
+
+- `rental_status`: `available` or `rented`.
+- `rental_term`: `short-term` or `long-term`.
+- `floor`: `lower`, `main` or `upper`.
+- `photos`: a list of image objects, or `[]` until matches are confirmed.
+- `draft_details`: show a review note while room details are provisional.
+
+Room numbers are strings, including suffixes such as `213A`. Hugo lowercases URLs. Do not rename room files or change their numbers without updating geometry and any existing links. Pages CMS exposes editorial fields but keeps room numbers and floors read-only.
+
+`data/floors.json` stores a cropped image, viewBox dimensions, and room polygons/label positions for each floor. Geometry is deliberately separate from names, rental types and availability. Each linked polygon looks up its content page. Removing a page removes the associated map link; adding a page requires matching map geometry. Non-listed areas remain uncoloured and unlinked.
+
+The three floor controls and directory filters are progressive enhancements. Without JavaScript all floor plans and all room links are visible. On narrow screens plans can scroll sideways; the ordinary linked list is an alternative to the map. No room discovery or enquiries require a hover interaction.
+
+## Initial inventory decisions
+
+The first draft includes 30 rooms with unambiguous room-number mappings. It excludes service/circulation areas and holds the disputed 304A/304B studio out of the directory. The map calls 304A a small IT room and 304B a studio, while the inventory calls 304A a studio. Resolve that identity before adding a link or public listing. Other unmapped rentable areas can be added after their identities and locations are reviewed.
+
+Descriptions are plain-language adaptations of the supplied inventory's physical-use fields. They are not claims about permitted uses, current equipment condition or accessibility. Exact areas, electrical specifications and independent-entry claims are omitted from this draft. In particular, independent entry is not a wheelchair-accessibility assessment. No tenant names, contacts, prices or private lease data are included.
+
+Matt's direct availability and rental-type instructions override contradictory spreadsheet classifications. The current status is ordinary editable content, not hardcoded in a map or locked by tests.
+
+## Photos
+
+Shared-building photographs on the overview show the building's atmosphere, not any specific available room. Room pages deliberately show placeholders until a match is confirmed.
+
+A room's photo entries look like:
+
+```yaml
+photos:
+  - image: images/spaces/room-311.webp
+    alt: A concrete description of the confirmed room photograph.
+    caption: Optional visible caption.
+    credit: Photographer name
+```
+
+Images live under `assets/`, not `static/`. The Pages CMS media library saves paths under `images/spaces/`. Hugo generates local 640px and 1200px WebP versions with explicit dimensions. JPEG, PNG and WebP originals are supported. Alt text and an existing image are required; invalid references fail the build rather than silently hiding a room photograph. Assignments can be added through Pages CMS after room identification using the local contact sheets. Keep photographer credits with assigned images.
+
+The shared-building images are derived from `DSC_…RheaganMcLadePhoto.jpg` files supplied in NCLT's 606 Arts Space photo collection. Visible credit is **Rheagan McLade**. The source collection remains outside the repository; no full photo archive or private Drive indexes are deployed.
+
+## Floor-plan assets
+
+Floor-plan linework is adapted from the NCLT-supplied **Nelson — Victoria Street Campus (Kootenay School of the Arts)** plans, credited in the source to **MQN Architects / Selkirk College**. The supplied document is also named **606 Arts Space - Numbered Floor Plans.pdf**. Only cropped floor-plan linework is included; original title blocks and obsolete labels are not published with the directory.
+
+`scripts/prepare_floor_plans.py` is a one-time preparation helper, not part of Hugo or CI. With PyMuPDF installed:
+
+```sh
+python scripts/prepare_floor_plans.py /path/to/numbered-floor-plans.pdf
+```
+
+It removes text while retaining drawn walls/fixtures and exports the three grayscale PNGs under `static/images/floor-plans/`. Crop coordinates correspond to the 2000px-wide review renders. Polygon coordinates in `data/floors.json` are relative to each crop. Check every edited outline against the source plan, at desktop and mobile sizes; do not infer measurements from the diagram.
+
+These third-party photographs and plan linework are not covered by the repository's MIT licence.
+
+## Checks
+
+```sh
+hugo --minify
+python3 scripts/check_site.py
+python3 scripts/test_organisations.py
+python3 scripts/test_spaces.py
+npm run format:check
+```
+
+The space tests exercise map/page consistency, status and rental-type edits, removal, photo rendering, text escaping and invalid-content rejection. Browser review should also check floor switching, keyboard navigation, combined filters, no-result/reset behaviour, direct floor anchors, image loading, and a JavaScript-disabled visit.

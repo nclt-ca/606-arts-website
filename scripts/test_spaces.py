@@ -1,0 +1,139 @@
+"""Test editable rental details, maps and photo rendering: python3 scripts/test_spaces.py."""
+
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.tags = []
+        self.text = []
+        self.feed(path.read_text())
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, dict(attrs)))
+
+    def handle_data(self, data):
+        self.text.append(data)
+
+    def elements(self, tag, class_name=None):
+        return [attrs for name, attrs in self.tags if name == tag and
+                (not class_name or class_name in attrs.get("class", "").split())]
+
+
+class SpaceTests(unittest.TestCase):
+    def build(self, changes=None, remove=None, success=True):
+        directory = tempfile.TemporaryDirectory(prefix="606-spaces-test-")
+        self.addCleanup(directory.cleanup)
+        root = Path(directory.name)
+        content = root / "content"
+        shutil.copytree(ROOT / "content", content)
+        if changes is not None:
+            fields = {
+                "title": "311", "description": "An editable space.",
+                "room": "311", "name": "Multipurpose studio", "floor": "upper",
+                "rental_term": "short-term", "rental_status": "available",
+                "photos": [], "features": [], "draft_details": True,
+            }
+            fields.update(changes)
+            (content / "spaces/311.md").write_text(
+                json.dumps(fields) + "\n\nEdited description for this space.\n"
+            )
+        if remove:
+            (content / "spaces" / f"{remove}.md").unlink()
+        output = root / "public"
+        result = subprocess.run(
+            ["hugo", "--minify", "--contentDir", str(content), "--destination", str(output)],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        if success:
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        else:
+            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        return output, result
+
+    def test_every_listed_space_has_a_page_and_map_link(self):
+        output, _ = self.build()
+        overview = Page(output / "spaces/index.html")
+        cards = overview.elements("article", "space-card")
+        links = overview.elements("a", "map-room")
+        self.assertGreater(len(cards), 7)
+        self.assertEqual(len(cards), len(links))
+        self.assertEqual(len({link["data-room"] for link in links}), len(links))
+        for link in links:
+            with self.subTest(room=link["data-room"]):
+                page = Page(output / link["href"].lstrip("/") / "index.html")
+                self.assertIn(link["data-room"], page.text)
+                self.assertNotIn("Space " + link["data-room"], " ".join(page.text))
+                self.assertEqual(len(page.elements("a", "is-selected")), 1)
+                self.assertTrue(any(a.get("href", "").startswith("mailto:hello@nclt.ca")
+                                    for a in page.elements("a")))
+        self.assertFalse(overview.elements("form"), "No booking form in the directory")
+
+    def test_status_and_term_edits_update_map_card_and_detail(self):
+        output, _ = self.build({"name": "Updated studio", "rental_status": "rented",
+                                "rental_term": "long-term"})
+        overview = Page(output / "spaces/index.html")
+        map_link = next(a for a in overview.elements("a", "map-room")
+                        if a["data-room"] == "311")
+        self.assertIn("is-rented", map_link["class"])
+        self.assertIn("is-long-term", map_link["class"])
+        self.assertIn("Updated studio", map_link["aria-label"])
+        detail = Page(output / "spaces/311/index.html")
+        text = " ".join(detail.text)
+        self.assertIn("Updated studio", text)
+        self.assertIn("Rented", text)
+        self.assertIn("Long-term", text)
+        self.assertIn("currently rented", text)
+        self.assertIn("Edited description for this space.", text)
+        self.assertNotIn("preferred dates", text)
+        self.assertNotIn("Enquire about this space", text)
+
+    def test_photo_and_plain_text_fields(self):
+        attack = '<img src="x" onerror="alert(1)">'
+        output, _ = self.build({
+            "name": attack, "features": [attack],
+            "photos": [{"image": "images/spaces/textiles.webp", "alt": attack,
+                        "caption": "Photo caption", "credit": "Test photographer"}],
+        })
+        page = Page(output / "spaces/311/index.html")
+        images = page.elements("img")
+        self.assertEqual(len(images), 1)
+        self.assertEqual(images[0]["alt"], attack)
+        self.assertNotIn("onerror", images[0])
+        self.assertTrue(images[0]["src"].startswith("/images/"))
+        self.assertIn("srcset", images[0])
+        self.assertTrue((output / images[0]["src"].lstrip("/")).is_file())
+        self.assertIn(attack, " ".join(page.text))
+        self.assertIn("Test photographer", " ".join(page.text))
+        self.assertFalse(page.elements("script"))
+        self.assertFalse(page.elements("div", "room-photo-pending"))
+
+    def test_removal_does_not_leave_dead_map_links(self):
+        output, _ = self.build(remove="311")
+        page = Page(output / "spaces/index.html")
+        self.assertFalse(any(a.get("data-room") == "311"
+                             for a in page.elements("a", "map-room")))
+        self.assertFalse((output / "spaces/311/index.html").exists())
+
+    def test_invalid_status_is_rejected(self):
+        _, result = self.build({"rental_status": "maybe"}, success=False)
+        self.assertIn("rental_status must be available or rented", result.stdout + result.stderr)
+
+    def test_missing_photo_is_rejected(self):
+        _, result = self.build({"photos": [{"image": "missing.jpg", "alt": "A room"}]},
+                               success=False)
+        self.assertIn("photo must reference an existing image", result.stdout + result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -8,6 +8,7 @@ hero:
 intro_title: "Welcome to 606"
 featured_title: "Explore the space"
 featured_pages:
+  - /spaces
   - /about
   - /organisations
   - /visit

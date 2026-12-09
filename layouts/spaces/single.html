@@ -1,0 +1,119 @@
+{{ define "main" }}
+  {{ partial "validate-space.html" . }}
+  {{ $floor := index (where site.Data.floors "id" .Params.floor) 0 }}
+  <article class="site-container space-detail" aria-labelledby="page-title">
+    <nav class="space-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ "spaces/" | relURL }}">All spaces</a><span aria-hidden="true">/</span
+      ><span>{{ $floor.name }}</span>
+    </nav>
+    <header class="space-detail-header">
+      <div>
+        <p class="eyebrow">{{ $floor.name }} · {{ .Params.name }}</p>
+        <h1 id="page-title">{{ .Params.room }}</h1>
+      </div>
+      {{ partial "space-tags.html" . }}
+    </header>
+    <div class="space-detail-layout">
+      <div>
+        {{ if .Params.photos }}
+          <div class="space-room-photos">
+            {{ range $index, $photo := .Params.photos }}
+              {{ partial "space-photo.html" (dict "photo" $photo "loading" (cond (eq $index 0) "eager" "lazy")) }}
+            {{ end }}
+          </div>
+        {{ else }}
+          <div class="room-photo-pending" role="note" aria-label="Room photos not yet assigned">
+            <span class="pending-room" aria-hidden="true">{{ .Params.room }}</span>
+            <p>
+              <strong>A closer look, coming soon.</strong><br />We’re matching photographs to each
+              space. No room photos have been assigned here yet.
+            </p>
+          </div>
+        {{ end }}
+        <section class="space-description" aria-labelledby="description-title">
+          <h2 id="description-title">{{ .Params.name }}</h2>
+          <div class="prose">{{ .Content }}</div>
+        </section>
+        {{ with .Params.features }}
+          <section class="space-features" aria-labelledby="features-title">
+            <h2 id="features-title">In this space</h2>
+            <ul>
+              {{ range . }}<li>{{ . }}</li>{{ end }}
+            </ul>
+            <p class="detail-note">
+              Features are based on the space inventory and are being reviewed.
+            </p>
+          </section>
+        {{ end }}
+        {{ if .Params.draft_details }}
+          <p class="draft-note">
+            <strong>Draft listing.</strong> The room name and description are being reviewed. Ask us
+            for current details, dimensions and access information.
+          </p>
+        {{ end }}
+      </div>
+      <aside class="space-facts" aria-labelledby="facts-title">
+        <h2 id="facts-title">At a glance</h2>
+        <dl>
+          <div>
+            <dt>Room</dt>
+            <dd>{{ .Params.room }}</dd>
+          </div>
+          <div>
+            <dt>Floor</dt>
+            <dd>{{ $floor.name }}</dd>
+          </div>
+          <div>
+            <dt>Rental type</dt>
+            <dd>
+              {{ if eq .Params.rental_term "short-term" }}Short-term{{ else }}Long-term{{ end }}
+            </dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{{ if eq .Params.rental_status "available" }}Available{{ else }}Rented{{ end }}</dd>
+          </div>
+        </dl>
+        {{ if eq .Params.rental_status "rented" }}
+          <p>
+            This space is currently rented.
+            <a href="{{ "spaces/" | relURL }}#directory">Explore other spaces</a> or ask us about
+            future opportunities.
+          </p>
+        {{ else if eq .Params.rental_term "short-term" }}
+          <p>Tell us about your plans and preferred dates. Availability is confirmed by email.</p>
+        {{ else }}
+          <p>
+            Interested in making this your regular workspace? Get in touch to discuss the space or
+            arrange a visit.
+          </p>
+        {{ end }}
+        <a
+          class="space-enquire"
+          href="mailto:hello@nclt.ca?subject={{ printf "Enquiry about room %s at 606" .Params.room | urlquery }}"
+          >{{ if eq .Params.rental_status "rented" }}
+            Ask about future availability
+          {{ else }}
+            Enquire about this space
+          {{ end }} <span aria-hidden="true">↗</span></a
+        >
+        <p class="enquiry-address">hello@nclt.ca</p>
+      </aside>
+    </div>
+    <section class="space-location" aria-labelledby="location-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Find it in the building</p>
+          <h2 id="location-title">On the {{ $floor.name | lower }}</h2>
+        </div>
+        <a href="{{ "spaces/" | relURL }}#floor-{{ $floor.id }}"
+          >Explore all floor plans <span aria-hidden="true">↗</span></a
+        >
+      </div>
+      <p>Room {{ .Params.room }} is outlined below. Choose another numbered room to explore it.</p>
+      <div class="detail-map">
+        {{ partial "floor-map.html" (dict "floor" $floor "selected" .Params.room "prefix" "location") }}
+      </div>
+    </section>
+  </article>
+{{ end }}

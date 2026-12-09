@@ -1,0 +1,8 @@
+{{ $status := "Rented" }}
+{{ if eq .Params.rental_status "available" }}{{ $status = "Available" }}{{ end }}
+<div class="space-tags">
+  <span class="space-status is-{{ .Params.rental_status }}">{{ $status }}</span>
+  <span class="space-term"
+    >{{ if eq .Params.rental_term "short-term" }}Short-term{{ else }}Long-term{{ end }}</span
+  >
+</div>

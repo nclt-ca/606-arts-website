@@ -1,0 +1,23 @@
+{{ $photo := .photo }}
+{{ $loading := .loading | default "lazy" }}
+{{ with resources.Get (strings.TrimPrefix "/" $photo.image) }}
+  {{ $image := . }}
+  {{ if in (slice "jpeg" "png" "webp") .MediaType.SubType }}
+    {{ $small := $image.Resize "640x webp" }}
+    {{ $large := $image.Resize "1200x webp" }}
+    <figure class="space-photo">
+      <img
+        src="{{ $large.RelPermalink }}"
+        srcset="{{ $small.RelPermalink }} 640w, {{ $large.RelPermalink }} 1200w"
+        sizes="(max-width: 48rem) 100vw, 720px"
+        width="{{ $large.Width }}"
+        height="{{ $large.Height }}"
+        alt="{{ $photo.alt }}"
+        loading="{{ $loading }}"
+        decoding="async"
+      />
+      {{ with $photo.caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+      {{ with $photo.credit }}<p class="photo-credit">Photo: {{ . }}</p>{{ end }}
+    </figure>
+  {{ end }}
+{{ end }}

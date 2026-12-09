@@ -36,7 +36,8 @@ class Page(HTMLParser):
 
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "public").resolve()
-required = ["index.html", "about/index.html", "organisations/index.html", "visit/index.html"]
+required = ["index.html", "about/index.html", "organisations/index.html", "visit/index.html",
+            "spaces/index.html"]
 for name in required:
     assert (root / name).is_file(), f"Missing built page: {name}"
 
@@ -75,7 +76,15 @@ for path in paths:
     assert "https://nclt.ca/" not in page.main_nav_links, f"{path}: NCLT is still in the main nav"
     assert any(m.get("name") == "robots" and m.get("content") == "noindex, nofollow"
                for m in page.elements("meta")), f"{path}: missing publication guard"
-    assert not any(page.elements(t) for t in ["script", "form", "img"]), path
+    assert not page.elements("form"), f"{path}: unexpected form"
+    if not path.is_relative_to(root / "spaces"):
+        assert not any(page.elements(t) for t in ["script", "img"]), path
+    for script in page.elements("script"):
+        assert script.get("src", "").startswith("/js/spaces."), f"{path}: unexpected script"
+        assert script.get("integrity"), f"{path}: script must have an integrity hash"
+    for image in page.elements("img"):
+        assert image.get("alt"), f"{path}: image needs a description"
+        assert image.get("width") and image.get("height"), f"{path}: image needs dimensions"
     ids = [a["id"] for _, a in page.tags if "id" in a]
     assert len(ids) == len(set(ids)), f"{path}: duplicate IDs"
     for _, attrs in page.tags:
@@ -90,11 +99,16 @@ for path in paths:
         assert not active, "Homepage must not highlight an inner-page menu link"
         assert any("hero-section" in a.get("class", "").split() for _, a in page.tags)
     for tag, attrs in page.tags:
-        if tag not in ("a", "link") or "href" not in attrs:
+        for name in attrs:
+            assert not name.lower().startswith("on"), f"{path}: inline event handler"
+        attribute = "src" if tag in ("img", "script") else "href"
+        if tag not in ("a", "link", "img", "image", "script") or attribute not in attrs:
             continue
-        url = urlsplit(attrs["href"])
+        reference = attrs[attribute]
+        url = urlsplit(reference)
         if url.scheme or url.netloc:
-            assert attrs.get("rel") != "stylesheet", "Styles must be local"
+            assert tag not in ("img", "image", "script") and attrs.get("rel") != "stylesheet", \
+                f"{path}: styles, scripts and images must be local"
             continue
         if url.path:
             target = (root / unquote(url.path).lstrip("/") if url.path.startswith("/")
@@ -103,10 +117,10 @@ for path in paths:
                 target = target / "index.html"
         else:
             target = path
-        assert target.is_file(), f"{path}: broken link {attrs['href']}"
+        assert target.is_file(), f"{path}: broken asset/link {reference}"
         if url.fragment:
             target_ids = [a.get("id") for _, a in Page(target).tags]
-            assert unquote(url.fragment) in target_ids, f"{path}: broken fragment {attrs['href']}"
+            assert unquote(url.fragment) in target_ids, f"{path}: broken fragment {reference}"
 
 organisations = Page(root / "organisations/index.html")
 assert len([a for a in organisations.elements("div")

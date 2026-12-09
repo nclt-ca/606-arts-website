@@ -1,0 +1,27 @@
+{{ $page := . }}
+{{ if not .Params.room }}{{ errorf "%s: room number is required" .File.Path }}{{ end }}
+{{ if not .Params.name }}{{ errorf "%s: space name is required" .File.Path }}{{ end }}
+{{ if not (in (slice "available" "rented") .Params.rental_status) }}
+  {{ errorf "%s: rental_status must be available or rented" .File.Path }}
+{{ end }}
+{{ if not (in (slice "short-term" "long-term") .Params.rental_term) }}
+  {{ errorf "%s: rental_term must be short-term or long-term" .File.Path }}
+{{ end }}
+{{ $floors := where site.Data.floors "id" .Params.floor }}
+{{ if ne (len $floors) 1 }}
+  {{ errorf "%s: floor must be lower, main or upper" .File.Path }}
+{{ else }}
+  {{ $floor := index $floors 0 }}
+  {{ if not (index $floor.rooms .Params.room) }}
+    {{ errorf "%s: room needs matching geometry on its floor plan" .File.Path }}
+  {{ end }}
+{{ end }}
+{{ range .Params.photos }}
+  {{ if not .alt }}{{ errorf "%s: each photo needs alt text" $page.File.Path }}{{ end }}
+  {{ $image := resources.Get (strings.TrimPrefix "/" (.image | default "")) }}
+  {{ if not $image }}
+    {{ errorf "%s: photo must reference an existing image in assets/" $page.File.Path }}
+  {{ else if not (in (slice "jpeg" "png" "webp") $image.MediaType.SubType) }}
+    {{ errorf "%s: photos must be JPEG, PNG or WebP" $page.File.Path }}
+  {{ end }}
+{{ end }}

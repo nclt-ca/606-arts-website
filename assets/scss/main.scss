@@ -1,3 +1,5 @@
+@import "spaces";
+
 /* Area fonts supplied by Kelsy; Matt confirmed permission to embed them.
    Use the normal-width family, not the extended or inktrap variants. */
 @font-face {
@@ -177,7 +179,7 @@ a:hover {
 }
 
 .site-menu a:hover,
-.site-menu a[aria-current="page"] {
+.site-menu a[aria-current] {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.4em;

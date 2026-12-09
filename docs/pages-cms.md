@@ -6,7 +6,7 @@
 
 1. Sign in to [app.pagescms.org](https://app.pagescms.org).
 2. Open `nclt-ca/606-arts-website` and select **`main`** in the branch menu. If you previously used `experiment/pages-cms`, switch to `main` before editing.
-3. Choose **Homepage**, **About**, **Organisations**, or **Find us**.
+3. Choose **Homepage**, **About**, **Organisations**, **Find us**, **Spaces overview**, or an entry in **Space directory**.
 4. Edit the fields, check your wording and links, and choose **Save**.
 5. Wait for the automatic build and deployment to finish, then check the page at [606arts.ca](https://606arts.ca/). Refresh if you still see the old version.
 
@@ -16,11 +16,13 @@ No draft branch, preview website, or paid branch restrictions are configured. Sa
 
 ## What the forms edit
 
-The repository's `.pages.yml` exposes four existing pages:
+The repository's `.pages.yml` exposes the existing pages and room directory:
 
 - **Homepage:** browser title, description, welcome banner, introduction, and page cards. Cards can be reordered; their titles and descriptions come from the linked pages.
 - **About** and **Find us:** title, short introduction, and page text.
 - **Organisations:** title, short introduction, introductory text, an editable organisation list, and closing text.
+- **Spaces overview:** title, description and introductory text.
+- **Space directory:** each room's name, description, features, rental status, rental type, photos and draft-details note. Room numbers and floors are read-only because they must stay aligned with map geometry and page addresses.
 
 ### Edit the organisation list
 
@@ -32,7 +34,13 @@ The two existing organisations have been carried over without changing their nam
 
 Page text uses Pages CMS's built-in formatted-text editor and is saved as Markdown. It does **not** show the page with the website's layout and styling. Its **Source** mode shows the Markdown directly. Remaining source comments should be left in place unless deliberately removing them.
 
-Creating, renaming, and deleting pages are disabled in these forms. Image uploads are disabled for page text, and no media library is exposed. The existing feasibility-study PDF link can still be edited as a link, but document uploads are not configured.
+Creating, renaming, and deleting pages are disabled in these forms. Image uploads remain disabled inside page text. A **Space photos** media library uploads to `assets/images/spaces/`; assign confirmed room photographs through the room's **Room photos** list, with an image description and optional caption and photographer credit. Do not assign the shared-building photographs to a particular room without confirming the match. The existing feasibility-study PDF link can still be edited as a link, but document uploads are not configured.
+
+### Change a room's rental details
+
+Open **Space directory**, select a room, and edit **Rental status** (Available or Rented) and **Rental type** (Short-term or Long-term) separately. Saving updates the directory card, map colour/label, and room page together. Short-term availability is by enquiry, not a promise that every date is free. All enquiries go to `hello@nclt.ca`. There are no price or booking fields yet.
+
+Keep **Details still being reviewed** enabled until the name, description and features have been checked. Photo placeholders disappear when valid room photos are assigned. A site maintainer must resolve disputed numbering, change floor-plan geometry, or add new rooms; see [the space directory guide](spaces.md).
 
 Menu labels and order, templates, styling, deployment, and site settings are not exposed. `settings.content.merge: true` preserves front matter not described by the forms, including the existing `menus` values. This is a simpler editing interface, not a restriction on people who already have GitHub write access.
 
@@ -42,7 +50,7 @@ The repository has already been connected for the initial trial. If setting it u
 
 1. Sign in to [app.pagescms.org](https://app.pagescms.org) with GitHub.
 2. Install the Pages CMS GitHub App for the `nclt-ca` organisation, granting it access to **only `606-arts-website`**. An organisation owner may need to approve this.
-3. Open the repository, select **`main`**, and check that all four forms load their current values before saving.
+3. Open the repository, select **`main`**, and check that the page forms and space directory load their current values before saving.
 
 ## Invite editors
 
@@ -60,6 +68,7 @@ For local checks after bringing saved changes into the checkout without overwrit
 hugo --minify
 python3 scripts/check_site.py
 python3 scripts/test_organisations.py
+python3 scripts/test_spaces.py
 ```
 
 Use `hugo server --bind 127.0.0.1` to inspect pages locally. Local previews do not change the publication workflow for editors.

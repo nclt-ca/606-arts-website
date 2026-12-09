@@ -1,0 +1,55 @@
+{{ $floor := .floor }}
+{{ $selected := .selected | default "" }}
+{{ $prefix := .prefix | default "map" }}
+{{ $id := printf "%s-%s" $prefix $floor.id }}
+<div
+  class="floor-map-scroll"
+  tabindex="0"
+  aria-label="{{ $floor.name }} plan; scroll sideways if needed"
+>
+  <svg
+    class="floor-map"
+    viewBox="0 0 {{ $floor.width }} {{ $floor.height }}"
+    role="group"
+    aria-labelledby="{{ $id }}-title {{ $id }}-description"
+  >
+    <title id="{{ $id }}-title">{{ $floor.name }} at 606 Art Space</title>
+    <desc id="{{ $id }}-description">
+      Choose a numbered space to view its details. Each link includes its rental status and rental
+      type. Uncoloured areas are shared, service or not yet listed. An ordinary linked directory is
+      also available on the Spaces page.
+    </desc>
+    <image
+      href="{{ $floor.image | relURL }}"
+      width="{{ $floor.width }}"
+      height="{{ $floor.height }}"
+      aria-hidden="true"
+    />
+    {{ range $number, $geometry := $floor.rooms }}
+      {{ with site.GetPage (printf "/spaces/%s" $number) }}
+        {{ $status := "Rented" }}
+        {{ if eq .Params.rental_status "available" }}{{ $status = "Available" }}{{ end }}
+        {{ $term := cond (eq .Params.rental_term "short-term") "Short-term" "Long-term" }}
+        <a
+          class="map-room is-{{ .Params.rental_status }} is-{{ .Params.rental_term }}{{ if eq $selected $number }}
+            is-selected
+          {{ end }}"
+          href="{{ .RelPermalink }}"
+          aria-label="Room {{ $number }}: {{ .Params.name }}. {{ $status }}, {{ $term }}."
+          data-room="{{ $number }}"
+        >
+          <title>{{ $number }} · {{ .Params.name }} · {{ $status }} · {{ $term }}</title>
+          <polygon points="{{ $geometry.points }}" />
+          <text
+            x="{{ index $geometry.label 0 }}"
+            y="{{ index $geometry.label 1 }}"
+            text-anchor="middle"
+            dominant-baseline="middle"
+            aria-hidden="true"
+            >{{ $number }}</text
+          >
+        </a>
+      {{ end }}
+    {{ end }}
+  </svg>
+</div>

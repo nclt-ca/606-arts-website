@@ -1,4 +1,10 @@
 # Edit on main. Each save triggers publication to the live website.
+media:
+  - name: space-photos
+    label: Space photos
+    input: assets/images/spaces
+    output: images/spaces
+
 settings:
   content:
     # Keep menu settings and other values that these forms don't expose.
@@ -68,6 +74,8 @@ content:
         description: Choose and reorder the pages shown below the introduction.
         options:
           values:
+            - value: /spaces
+              label: Spaces
             - value: /about
               label: About
             - value: /organisations
@@ -129,6 +137,114 @@ content:
       - name: closing_text
         component: page_body
         label: Closing text
+
+  - name: spaces-overview
+    label: Spaces overview
+    type: file
+    path: content/spaces/_index.md
+    operations: false
+    fields:
+      - name: title
+        component: page_title
+      - name: description
+        component: page_description
+      - name: body
+        component: page_body
+        label: Introduction
+
+  - name: spaces
+    label: Space directory
+    type: collection
+    path: content/spaces
+    subfolders: false
+    exclude: ["_index.md"]
+    operations: false
+    view:
+      primary: title
+      fields: [title, name, floor, rental_status, rental_term]
+    fields:
+      - name: title
+        component: page_title
+      - name: room
+        label: Room number
+        type: string
+        readonly: true
+        description: Room numbers define page addresses and map links. Ask a site maintainer to change numbering.
+      - name: name
+        label: Space name
+        type: string
+        required: true
+      - name: floor
+        label: Floor
+        type: select
+        readonly: true
+        options:
+          values:
+            - value: lower
+              label: Lower floor
+            - value: main
+              label: Main floor
+            - value: upper
+              label: Upper floor
+      - name: rental_status
+        label: Rental status
+        type: select
+        required: true
+        options:
+          values:
+            - value: available
+              label: Available
+            - value: rented
+              label: Rented
+      - name: rental_term
+        label: Rental type
+        type: select
+        required: true
+        options:
+          values:
+            - value: short-term
+              label: Short-term
+            - value: long-term
+              label: Long-term
+      - name: description
+        component: page_description
+      - name: body
+        component: page_body
+        label: Space description
+      - name: features
+        label: Features
+        type: string
+        list: true
+        description: Confirm the feature is present before listing it. Do not infer accessibility from independent entry.
+      - name: photos
+        label: Room photos
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{alt}"
+        description: Only assign photographs confirmed to show this room. Shared building photos are not room photos.
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              media: space-photos
+          - name: alt
+            label: Image description
+            type: string
+            required: true
+          - name: caption
+            label: Caption
+            type: string
+          - name: credit
+            label: Photographer credit
+            type: string
+      - name: draft_details
+        label: Details still being reviewed
+        type: boolean
+        default: true
 
   - name: visit
     label: Find us

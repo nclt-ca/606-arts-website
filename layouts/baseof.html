@@ -12,7 +12,14 @@
           <ul class="site-menu">
             {{ range . }}
               <li>
-                <a href="{{ .URL }}" {{ if $.IsMenuCurrent "main" . }}aria-current="page"{{ end }}>
+                <a
+                  href="{{ .URL }}"
+                  {{ if $.IsMenuCurrent "main" . }}
+                    aria-current="page"
+                  {{ else if $.HasMenuCurrent "main" . }}
+                    aria-current="true"
+                  {{ end }}
+                >
                   {{ .Name }}
                 </a>
               </li>

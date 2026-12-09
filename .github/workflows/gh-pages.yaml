@@ -47,6 +47,9 @@ jobs:
       - name: Test editable organisation lists
         run: python3 scripts/test_organisations.py
 
+      - name: Test space directory
+        run: python3 scripts/test_spaces.py
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

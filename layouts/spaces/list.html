@@ -1,0 +1,190 @@
+{{ define "main" }}
+  {{ $spaces := .RegularPages.ByParam "room" }}
+  {{ $available := where $spaces "Params.rental_status" "available" }}
+  {{ $long := where $available "Params.rental_term" "long-term" }}
+  {{ $short := where $available "Params.rental_term" "short-term" }}
+  <header class="spaces-header">
+    <div class="site-container">
+      <p class="eyebrow">Make · Meet · Work</p>
+      <h1 id="page-title">Find your space<br />at 606.</h1>
+      <div class="spaces-introduction">{{ .Content }}</div>
+      <div class="spaces-summary" aria-label="Rental options">
+        <a href="#directory"
+          ><strong>{{ len $long }}</strong> long-term spaces available
+          <span aria-hidden="true">↗</span></a
+        >
+        <a href="#directory"
+          ><strong>{{ len $short }}</strong> short-term spaces to enquire about
+          <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </div>
+  </header>
+
+  <div class="site-container spaces-content">
+    <section class="spaces-map-section" aria-labelledby="map-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Get your bearings</p>
+          <h2 id="map-title">Explore the building</h2>
+        </div>
+        <a href="#directory">Prefer a list? Browse all spaces <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="map-layout">
+        <div class="map-panel">
+          <nav class="floor-navigation" aria-label="Floor plans">
+            {{ range site.Data.floors }}
+              <a href="#floor-{{ .id }}" data-floor-link="{{ .id }}">{{ .name }}</a>
+            {{ end }}
+          </nav>
+          <ul class="map-legend" aria-label="Plan colours">
+            <li>
+              <span class="legend-swatch is-available" aria-hidden="true"></span>Available ·
+              long-term
+            </li>
+            <li>
+              <span class="legend-swatch is-short-term" aria-hidden="true"></span>Short-term ·
+              enquire
+            </li>
+            <li><span class="legend-swatch is-rented" aria-hidden="true"></span>Rented</li>
+          </ul>
+          {{ range site.Data.floors }}
+            <section
+              class="floor-panel"
+              id="floor-{{ .id }}"
+              data-floor-panel="{{ .id }}"
+              aria-labelledby="floor-title-{{ .id }}"
+            >
+              <h3 class="floor-title" id="floor-title-{{ .id }}">{{ .name }}</h3>
+              {{ partial "floor-map.html" (dict "floor" .) }}
+            </section>
+          {{ end }}
+          <p class="map-help">
+            Choose a room number for details. Uncoloured areas are shared, service or not yet
+            listed. This is a guide to the building, not an access or evacuation plan.
+          </p>
+        </div>
+        <aside class="space-quick-list" aria-labelledby="available-title">
+          <p class="eyebrow">Room to create</p>
+          <h3 id="available-title">Make yourself at home.</h3>
+          <p>Looking for a regular workspace or a place for a one-off project?</p>
+          <h4>Available long-term</h4>
+          <ul>
+            {{ range $long }}
+              <li>
+                <a href="{{ .RelPermalink }}"
+                  ><span class="quick-room">{{ .Params.room }}</span
+                  ><span>{{ .Params.name }}<small>{{ .Params.floor | title }} floor</small></span
+                  ><span aria-hidden="true">↗</span></a
+                >
+              </li>
+            {{ end }}
+          </ul>
+          <h4>Short-term · enquire about dates</h4>
+          <ul>
+            {{ range $short }}
+              <li>
+                <a href="{{ .RelPermalink }}"
+                  ><span class="quick-room">{{ .Params.room }}</span
+                  ><span>{{ .Params.name }}<small>{{ .Params.floor | title }} floor</small></span
+                  ><span aria-hidden="true">↗</span></a
+                >
+              </li>
+            {{ end }}
+          </ul>
+          <a class="space-enquire" href="mailto:hello@nclt.ca"
+            >Talk to us about a space <span aria-hidden="true">↗</span></a
+          >
+        </aside>
+      </div>
+    </section>
+
+    <section class="space-directory" id="directory" aria-labelledby="directory-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">The directory</p>
+          <h2 id="directory-title">All spaces</h2>
+        </div>
+        <p>{{ len $spaces }} spaces across three floors</p>
+      </div>
+      <div class="space-filters" data-space-filters hidden>
+        <div>
+          <label for="filter-floor">Floor</label
+          ><select id="filter-floor">
+            <option value="all">All floors</option>
+            {{ range site.Data.floors }}<option value="{{ .id }}">{{ .name }}</option>{{ end }}
+          </select>
+        </div>
+        <div>
+          <label for="filter-status">Status</label
+          ><select id="filter-status">
+            <option value="all">Available &amp; rented</option>
+            <option value="available">Available</option>
+            <option value="rented">Rented</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-term">Rental type</label
+          ><select id="filter-term">
+            <option value="all">Short-term &amp; long-term</option>
+            <option value="short-term">Short-term</option>
+            <option value="long-term">Long-term</option>
+          </select>
+        </div>
+        <button type="button" data-reset-filters>Reset filters</button>
+      </div>
+      <p class="space-results" data-space-results role="status" aria-live="polite">
+        Showing all {{ len $spaces }} spaces.
+      </p>
+      <div class="space-grid">
+        {{ range $spaces }}
+          <article
+            class="space-card"
+            data-space-card
+            data-floor="{{ .Params.floor }}"
+            data-status="{{ .Params.rental_status }}"
+            data-term="{{ .Params.rental_term }}"
+          >
+            <div class="space-card-top">
+              <p class="space-number" aria-label="Room {{ .Params.room }}">{{ .Params.room }}</p>
+              <span class="space-floor">{{ .Params.floor | title }} floor</span>
+            </div>
+            {{ partial "space-tags.html" . }}
+            <h3>
+              <a href="{{ .RelPermalink }}"
+                >{{ .Params.name }}<span class="visually-hidden"> · {{ .Params.room }}</span
+                ><span aria-hidden="true"> ↗</span></a
+              >
+            </h3>
+            <p>{{ .Description }}</p>
+            {{ if eq .Params.rental_term "short-term" }}
+              <p class="space-card-note">Email us about your preferred dates.</p>
+            {{ end }}
+          </article>
+        {{ end }}
+      </div>
+      <p class="space-empty" data-space-empty hidden>
+        No spaces match those filters. Try another floor or rental type.
+      </p>
+    </section>
+
+    <section class="spaces-atmosphere" aria-labelledby="atmosphere-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Around 606</p>
+          <h2 id="atmosphere-title">A place for making.</h2>
+        </div>
+        <p>A glimpse inside the building—not photos of a specific rental.</p>
+      </div>
+      <div class="atmosphere-grid">
+        {{ partial "space-photo.html" (dict "photo" (dict "image" "images/spaces/courtyard.webp" "alt" "Brick walls and timber structures around the covered courtyard at 606." "caption" "Around the courtyard")) }}
+        {{ partial "space-photo.html" (dict "photo" (dict "image" "images/spaces/textiles.webp" "alt" "A rainbow of yarn arranged on a wall beside a studio window and spinning wheels." "caption" "Colour and craft")) }}
+        {{ partial "space-photo.html" (dict "photo" (dict "image" "images/spaces/looms.webp" "alt" "Wooden weaving looms in a studio at 606 Art Space." "caption" "Space to make")) }}
+      </div>
+      <p class="photo-credit">Photos: Rheagan McLade. Individual room photos are being matched.</p>
+    </section>
+  </div>
+  {{ with resources.Get "js/spaces.js" | minify | fingerprint }}
+    <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+  {{ end }}
+{{ end }}

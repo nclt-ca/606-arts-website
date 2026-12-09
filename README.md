@@ -2,7 +2,7 @@
 
 Hugo website for `606arts.ca`, using 606's brand colours, a large centred hero, minimal top navigation, and shared page layout. The draft logo is deliberately not used; the site name remains plain text.
 
-The homepage introduces the space and links to three editable pages: About, Organisations, and Find us. Copy is adapted from the existing public NCLT source at `../website/content/606.md`; its claims have not been independently reverified. No opening hours, contact addresses, additional tenants, or programmes have been invented.
+The homepage introduces the space and links to Spaces, About, Organisations, and Find us. Copy is adapted from the existing public NCLT source at `../website/content/606.md`; its claims have not been independently reverified. No opening hours, contact addresses, additional tenants, or programmes have been invented.
 
 **Hosting:** GitHub Pages, matching NCLT. Pages CMS is configured in `.pages.yml` for the existing content files, using its free hosted editor and built-in formatted-text editing. Editors can be invited by email without GitHub accounts. Editors work on **`main`**; each save triggers the build and publishes automatically if checks pass. See [the editing and publishing guide](docs/pages-cms.md). No draft approval or hosted preview is configured.
 
@@ -29,6 +29,7 @@ npm ci
 npm run format:check
 python3 scripts/check_site.py
 python3 scripts/test_organisations.py
+python3 scripts/test_spaces.py
 ```
 
 Run the content checks after building. `npm run dev` and `npm run build` also wrap Hugo, but need the correct `hugo` binary on your PATH. There is no `justfile`.
@@ -73,8 +74,13 @@ Add `/your-page` to `featured_pages` in `content/_index.md` if it should have a 
 - `layouts/organisations/single.html`: organisation list between editable introductory and closing text.
 - `layouts/_partials/footer.html`: site name, location, and steward link.
 - `assets/scss/main.scss`: 606 palette, typography, spacing, and responsive layout.
+- `assets/scss/spaces.scss`: rental directory, map, and room-page styles.
+- `layouts/spaces/`: floor-plan directory and individual space pages.
+- `content/spaces/`: editable room descriptions, rental statuses, rental types, features, and photo assignments.
+- `data/floors.json`: floor-plan geometry, separate from editorial room details.
+- `assets/js/spaces.js`: optional floor switching and directory filters; all maps and room links remain usable without JavaScript.
 
-The small-screen menu wraps and stays visible. It needs no JavaScript. Stylesheets and fonts are served locally, with no third-party runtime requests, photos, forms, or CMS scripts.
+The small-screen menu wraps and stays visible. It needs no JavaScript. Stylesheets, fonts, images and the directory's small enhancement script are served locally, with no third-party runtime requests, booking forms, or CMS scripts.
 
 ### Brand implementation
 
@@ -87,6 +93,16 @@ Kelsy supplied the original OTF files in **606 Arts Space → 606 Branding → A
 Per Matt's direction, do not use the work-in-progress logo, outlined wordmark, or geometric artwork. Original branding documents remain outside this public repository.
 
 The Donate button is intentionally hidden until a working donation destination is confirmed. Its brand styles remain available for reintroducing it later.
+
+## Space directory
+
+`/spaces/` combines three clickable floor plans with a filterable list. Each listed room has an address such as `/spaces/311/`, an enquiry link to `hello@nclt.ca`, and a location highlighted on its floor plan. Status and rental type are separate fields, shared by the map, cards and room pages; do not edit copies of the same information in templates.
+
+The initial draft has 30 mapped rooms. Matt confirmed 106, 107, 108 and 110 as available long-term; 114, 300 and 311 as short-term, with dates by enquiry; and the other rentable rooms as rented long-term. Future status changes are normal editorial changes and are not blocked by tests. No prices, booking calendar, or tenant identities are published.
+
+Names and descriptions are draft adaptations of the physical space inventory. Precise areas and access/electrical specifications are deliberately omitted where sources conflict or have not been checked. Service/circulation areas are not listings. The disputed 304A/304B studio is held out of the initial directory until its numbering is resolved; other unmapped areas can be added after review.
+
+Room photos are not guessed: `photos: []` displays a clearly labelled placeholder until a match is confirmed. Each photo entry has `image` (under `assets/`, e.g. `images/spaces/room-311.webp`), `alt`, optional `caption` and `credit`. JPEG, PNG and WebP are accepted and resized locally by Hugo. Shared-building photographs are labelled separately on the overview. Source and map preparation details are in [the space directory guide](docs/spaces.md).
 
 ## Deployment
 
