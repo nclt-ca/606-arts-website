@@ -1,0 +1,2 @@
+{{ $id := .organisation.id | default (printf "entry-%d" .index) }}
+{{ return (printf "organisation-%s" $id) }}

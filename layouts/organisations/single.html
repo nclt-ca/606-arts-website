@@ -1,4 +1,5 @@
 {{ define "main" }}
+  {{ partial "validate-organisations.html" . }}
   <article class="site-container content-page" aria-labelledby="page-title">
     <header class="page-header">
       <h1 id="page-title">{{ .Title }}</h1>
@@ -7,15 +8,35 @@
     <div class="prose">
       {{ .Content }}
       <div class="organisation-list">
-        {{ range .Params.organisations }}
-          <section class="organisation">
-            <h2 class="organisation-name">{{ .name }}</h2>
+        {{ range $index, $organisation := .Params.organisations }}
+          {{ $anchor := partial "organisation-anchor.html" (dict "organisation" $organisation "index" $index) }}
+          <section class="organisation" id="{{ $anchor }}" aria-labelledby="{{ $anchor }}-name">
+            <h2 class="organisation-name" id="{{ $anchor }}-name">{{ .name }}</h2>
             <p>
               <a class="organisation-website" href="{{ .website }}">Visit {{ .name }}</a
               >{{ with .description }}
                 {{ . }}
               {{ end }}
             </p>
+            {{ with .rooms }}
+              <p class="organisation-rooms-label">
+                {{ if eq (len .) 1 }}Room{{ else }}Rooms{{ end }}
+              </p>
+              <ul class="organisation-rooms" aria-label="Rooms rented by {{ $organisation.name }}">
+                {{ range . }}
+                  {{ with site.GetPage (printf "/spaces/%s" (string .)) }}
+                    <li>
+                      <a
+                        class="organisation-room"
+                        href="{{ .RelPermalink }}"
+                        aria-label="Room {{ .Params.room }}"
+                        >{{ .Params.room }}</a
+                      >
+                    </li>
+                  {{ end }}
+                {{ end }}
+              </ul>
+            {{ end }}
           </section>
         {{ end }}
       </div>

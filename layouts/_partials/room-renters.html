@@ -1,0 +1,8 @@
+{{ with partial "room-organisations.html" .Params.room }}
+  <div class="room-renters">
+    <p class="room-renters-label">Rented by</p>
+    <ul aria-label="Renters">
+      {{ range . }}<li><a class="room-renter-link" href="{{ .url }}">{{ .name }}</a></li>{{ end }}
+    </ul>
+  </div>
+{{ end }}

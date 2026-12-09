@@ -50,6 +50,9 @@ jobs:
       - name: Test editable organisation lists
         run: python3 scripts/test_organisations.py
 
+      - name: Test organisation and room links
+        run: python3 scripts/test_organisation_rooms.py
+
       - name: Test space directory
         run: |
           python3 scripts/test_spaces.py

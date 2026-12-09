@@ -30,7 +30,15 @@ Open **Organisations** on `main`. Expand an item to edit its **Organisation name
 
 Use the list controls to add organisations, remove them, or change their order. The order in the editor is the order on the website. Edit the **Introduction text** and **Closing text** separately from the list. Choose **Save** to publish all of the page's changes together.
 
-The two existing organisations have been carried over without changing their names, links, or visible wording. Adding and removing list items is allowed; deleting the page itself is still disabled.
+The directory includes organisations, artists and practitioners who have opted in to a public listing. Adding and removing list items is allowed; deleting the page itself is still disabled.
+
+### Link an organisation to its rooms
+
+Under **Organisations**, expand an entry and edit **Rooms rented**. Add only confirmed room numbers, such as `221` and `222`, as separate list items. Saving updates both the room links on the organisation entry and the renter names on room pages and directory cards. Leave the list empty when the room is unknown or should not be named publicly; this does not remove the organisation's own listing.
+
+Keep **Permanent link name** unchanged when editing a name or reordering entries. It keeps existing links to that entry working. New entries may leave it blank; a maintainer can supply a permanent name later.
+
+A room must exist and be marked **Rented** before it can be assigned. When a tenant leaves, remove the room from **Rooms rented** first, then mark it **Available** in Space directory. Shared rooms can be listed for more than one opted-in entry. Private tenant records are not imported automatically.
 
 Page text uses Pages CMS's built-in formatted-text editor and is saved as Markdown. It does **not** show the page with the website's layout and styling. Its **Source** mode shows the Markdown directly. Remaining source comments should be left in place unless deliberately removing them.
 
@@ -68,6 +76,7 @@ For local checks after bringing saved changes into the checkout without overwrit
 hugo --minify
 python3 scripts/check_site.py
 python3 scripts/test_organisations.py
+python3 scripts/test_organisation_rooms.py
 python3 scripts/test_spaces.py
 ```
 

@@ -1,0 +1,35 @@
+{{ $anchors := slice }}
+{{ range $index, $organisation := .Params.organisations }}
+  {{ $anchor := partial "organisation-anchor.html" (dict "organisation" $organisation "index" $index) }}
+  {{ if not (findRE "^organisation-[a-z0-9]+(-[a-z0-9]+)*$" $anchor) }}
+    {{ errorf "Organisation %q: id must use lowercase letters, numbers and single hyphens" $organisation.name }}
+  {{ end }}
+  {{ if in $anchors $anchor }}
+    {{ errorf "Organisation %q: duplicate organisation id" $organisation.name }}
+  {{ end }}
+  {{ $anchors = $anchors | append $anchor }}
+  {{ with $organisation.rooms }}
+    {{ if not (reflect.IsSlice .) }}
+      {{ errorf "Organisation %q: rooms must be a list of room numbers" $organisation.name }}
+    {{ else }}
+      {{ $seen := slice }}
+      {{ range . }}
+        {{ $number := string . }}
+        {{ if in $seen (lower $number) }}
+          {{ errorf "Organisation %q: duplicate room %s" $organisation.name $number }}
+        {{ end }}
+        {{ $seen = $seen | append (lower $number) }}
+        {{ with site.GetPage (printf "/spaces/%s" $number) }}
+          {{ if ne .Type "spaces" }}
+            {{ errorf "Organisation %q: %s is not a room page" $organisation.name $number }}
+          {{ end }}
+          {{ if ne .Params.rental_status "rented" }}
+            {{ errorf "Organisation %q: assigned room %s must be marked rented" $organisation.name $number }}
+          {{ end }}
+        {{ else }}
+          {{ errorf "Organisation %q: no room page for %s" $organisation.name $number }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}

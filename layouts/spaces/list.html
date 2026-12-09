@@ -157,6 +157,7 @@
               >
             </h3>
             <p>{{ .Description }}</p>
+            {{ partial "room-renters.html" . }}
             {{ if eq .Params.rental_term "short-term" }}
               <p class="space-card-note">Email us about your preferred dates.</p>
             {{ end }}

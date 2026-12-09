@@ -7,23 +7,35 @@ menus:
     name: "Organisations"
     weight: 20
 organisations:
-  - name: "Kootenay School of the Arts Society"
+  - id: "ksas"
+    name: "Kootenay School of the Arts Society"
     website: "https://ksarts.ca/"
     description: "for information about its activities and programmes."
-  - name: "Nearside Arts"
+    rooms: ["200", "201", "204", "208", "213", "213A", "214", "301", "303"]
+  - id: "nearside-arts"
+    name: "Nearside Arts"
     website: "https://www.nearsidearts.org/"
     description: "for information about its activities and programmes."
-  - name: "Kootenay Regional Arts Council"
+    rooms: ["100", "104", "105"]
+  - id: "krac"
+    name: "Kootenay Regional Arts Council"
     website: "https://www.wkartscouncil.com/"
-  - name: "Rachel Krause — co-therapist at Root & Reclaim Art Therapy"
+    rooms: ["221", "222"]
+  - id: "rachel-krause"
+    name: "Rachel Krause — co-therapist at Root & Reclaim Art Therapy"
     website: "https://www.psychologytoday.com/ca/therapists/rachel-krause-nelson-bc/1596892"
-  - name: "Sheleigh Peers Fibre Arts"
+    rooms: []
+  - id: "sheleigh-peers-fibre-arts"
+    name: "Sheleigh Peers Fibre Arts"
     website: "http://www.sheleighpeers.com/"
-  - name: "Zen Art Studio"
+    rooms: ["300A"]
+  - id: "zen-art-studio"
+    name: "Zen Art Studio"
     website: "http://zenartstudio.ca/"
+    rooms: ["302"]
 closing_text: "Interested in visiting or becoming a tenant? Our [Find us page](/visit/) has the address and contact details."
 ---
 
 606 Art Space is home to independent organisations, artists and practitioners.
 
-<!-- The original KSA and Nearside listings came from the public NCLT site. Additional entries use NCLT-supplied names and website links only. This is not an exhaustive tenant list. -->
+<!-- Entries use NCLT-supplied public names and website links. Room lists have been reviewed for this directory. This is not an exhaustive tenant list. -->

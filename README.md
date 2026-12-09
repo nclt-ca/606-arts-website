@@ -30,6 +30,7 @@ npm run format:check
 python3 scripts/check_site.py
 python3 scripts/test_homepage.py
 python3 scripts/test_organisations.py
+python3 scripts/test_organisation_rooms.py
 python3 scripts/test_spaces.py
 node --test scripts/test_space_filters.cjs
 ```
@@ -49,7 +50,7 @@ All page copy lives in Markdown, not templates:
 
 Each inner page has a `title`, `description`, and Markdown body. The description appears beneath its page title and in its homepage card. `menus.main.name` controls its top-menu label; `menus.main.weight` controls order. Hugo marks the current page in the navigation.
 
-On the Organisations page, the Markdown body is the introduction. The `organisations` front matter list stores each organisation's `name`, `website`, and optional plain-text `description`; `closing_text` stores the Markdown below the list. Pages CMS lets editors add, remove, and reorder these entries without editing Markdown sections. `type: organisations` selects the dedicated list template and is preserved by the CMS's merge setting. Site checks validate the list structure rather than requiring particular tenants or URLs, so editorial changes do not break publication.
+On the Organisations page, the Markdown body is the introduction. The `organisations` front matter list stores each organisation's permanent `id`, `name`, `website`, optional plain-text `description`, and confirmed `rooms` list; `closing_text` stores the Markdown below the list. Pages CMS lets editors add, remove, and reorder these entries without editing Markdown sections. `type: organisations` selects the dedicated list template and is preserved by the CMS's merge setting. Site checks validate the list structure rather than requiring particular tenants or URLs, so editorial changes do not break publication.
 
 To add a page, create `content/your-page.md` with this front matter and a Markdown body:
 
@@ -106,7 +107,7 @@ The Donate button is intentionally hidden until a working donation destination i
 
 `/spaces/` combines three clickable floor plans with a filterable list. Filters read and update the `floor`, `status`, and `term` query parameters, so filtered lists can be bookmarked or shared (for example, `/spaces/?status=available&term=long-term#directory`). Reset clears those parameters; Back and Forward restore previous filters. Each listed room has an address such as `/spaces/311/`, an enquiry link to `hello@nclt.ca`, and a location highlighted on its floor plan. Status and rental type are separate fields, shared by the map, cards and room pages; do not edit copies of the same information in templates.
 
-The directory has 31 mapped rooms. Matt confirmed 106, 107, 108 and 110 as available long-term; 114, 300 and 311 as short-term, with dates by enquiry; and the other rentable rooms as rented long-term. Future status changes are normal editorial changes and are not blocked by tests. No prices, booking calendar, or tenant identities are published.
+The directory has 31 mapped rooms. Matt confirmed 106, 107, 108 and 110 as available long-term; 114, 300 and 311 as short-term, with dates by enquiry; and the other rentable rooms as rented long-term. Future status changes are normal editorial changes and are not blocked by tests. No prices, booking calendar, or private contact details are published. Confirmed room assignments for opted-in organisations are shown in both directions: linked room numbers on the Organisations page and renter links on room pages and directory cards. Assignments live only in `content/organisations.md`; room files do not duplicate renter names. Rachel's room remains unlisted until confirmed.
 
 Names and descriptions are draft adaptations of the physical space inventory. Precise areas and access/electrical specifications are deliberately omitted where sources conflict or have not been checked. Service/circulation areas are not listings. The jewellery studio is confirmed as 304B by the proposals and numbered floor plan, and shown as rented per Matt's instruction. The separate 304A IT room remains unlisted; other unmapped areas can be added after review.
 

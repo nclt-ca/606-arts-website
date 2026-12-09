@@ -74,6 +74,7 @@
             <dd>{{ if eq .Params.rental_status "available" }}Available{{ else }}Rented{{ end }}</dd>
           </div>
         </dl>
+        {{ partial "room-renters.html" . }}
         {{ if eq .Params.rental_status "rented" }}
           <p>
             This space is currently rented.

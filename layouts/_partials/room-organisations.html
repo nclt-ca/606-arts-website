@@ -1,0 +1,15 @@
+{{/* All room-to-renter lookups read the organisation records, never a copy. */}}
+{{ $room := string . }}
+{{ $matches := slice }}
+{{ with site.GetPage "/organisations" }}
+  {{ $url := .RelPermalink }}
+  {{ range $index, $organisation := .Params.organisations }}
+    {{ $rooms := slice }}
+    {{ range $organisation.rooms }}{{ $rooms = $rooms | append (lower (string .)) }}{{ end }}
+    {{ if in $rooms (lower $room) }}
+      {{ $anchor := partial "organisation-anchor.html" (dict "organisation" $organisation "index" $index) }}
+      {{ $matches = $matches | append (dict "name" $organisation.name "url" (printf "%s#%s" $url $anchor)) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return $matches }}

@@ -1,0 +1,60 @@
+/* Organisation ↔ room links share assignments from the organisation list. */
+.organisation {
+  scroll-margin-top: 2rem;
+}
+
+.organisation-rooms-label,
+.room-renters-label {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.organisation-rooms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--burgundy);
+    padding: 0.4rem 0.75rem;
+    background: var(--lavender);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: var(--pink);
+    text-decoration: underline;
+  }
+}
+
+.room-renters {
+  margin-block: 1.25rem;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+
+  ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+}
+
+.space-card .room-renters {
+  margin: 1rem 0 0;
+  border-top: 1px solid rgba(109, 22, 39, 0.3);
+  padding-top: 0.75rem;
+  font-size: 0.875rem;
+}

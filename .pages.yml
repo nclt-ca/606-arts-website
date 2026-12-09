@@ -142,6 +142,13 @@ content:
             collapsed: true
             summary: "{name}"
         fields:
+          - name: id
+            label: Permanent link name
+            type: string
+            description: Keep this unchanged when renaming an entry, so links still work. Optional for new entries.
+            pattern:
+              regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+              message: Use lowercase letters and numbers, separated by single hyphens.
           - name: name
             label: Organisation name
             type: string
@@ -158,6 +165,11 @@ content:
             label: Description
             type: text
             description: Optional text shown after the website link.
+          - name: rooms
+            label: Rooms rented
+            type: string
+            list: true
+            description: Add confirmed room numbers, such as 221 and 222. This also names the renter on those room pages and directory cards. Leave empty if not confirmed. Remove a room here before marking it available.
       - name: closing_text
         component: page_body
         label: Closing text

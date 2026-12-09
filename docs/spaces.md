@@ -22,9 +22,19 @@ The three floor controls and directory filters are progressive enhancements. Wit
 
 The directory includes 31 mapped rooms, excluding service/circulation areas. The jewellery studio is confirmed as **304B** by the studio proposals and numbered floor plan: the upper-left room above 304 and immediately left of 305. Matt confirmed it should be shown as rented, not available. It is listed separately from 304 and the small 304A IT room; conditional proposals for neighbouring rooms do not change those rooms' listings. The inventory's conflicting 304A studio label has not been silently corrected. Other unmapped rentable areas can be added after their identities and locations are reviewed.
 
-Descriptions are plain-language adaptations of the supplied inventory's physical-use fields. They are not claims about permitted uses, current equipment condition or accessibility. Exact areas, electrical specifications and independent-entry claims are omitted from this draft. In particular, independent entry is not a wheelchair-accessibility assessment. No tenant names, contacts, prices or private lease data are included.
+Descriptions are plain-language adaptations of the supplied inventory's physical-use fields. They are not claims about permitted uses, current equipment condition or accessibility. Exact areas, electrical specifications and independent-entry claims are omitted from this draft. In particular, independent entry is not a wheelchair-accessibility assessment. Only public, opted-in organisation/professional names are associated with confirmed rooms. Private contacts, prices and lease data are not included.
 
 Matt's direct availability and rental-type instructions override contradictory spreadsheet classifications. The current status is ordinary editable content, not hardcoded in a map or locked by tests.
+
+## Organisation and room links
+
+`content/organisations.md` is the only source of renter-to-room assignments. Each organisation's `rooms` list contains room numbers; its optional permanent `id` supplies a stable link such as `/organisations/#organisation-krac`. The Organisations page renders links to those rooms. Room pages and directory cards look up the same records and link back to the organisation entry. Do not copy renter names or organisation IDs into room front matter.
+
+Assignments support multiple organisations sharing a room. Room-number suffix matching is case-insensitive, while links and displayed numbers come from the room page. Entries without assignments remain listed on the Organisations page but are not named on any room. Existing entries have permanent IDs; older/new fixtures without IDs receive distinct positional anchors, so duplicate display names still work.
+
+The initial confirmed assignments include KSAS (200, 201, 204, 208, 213, 213A, 214, 301, 303), Nearside Arts (100, 104, 105), KRAC (221, 222), Sheleigh Peers Fibre Arts (300A), and Zen Art Studio (302). Rachel's room is deliberately unlisted. These are editable assignments, not hardcoded rendering rules.
+
+The build rejects missing room pages, duplicate room numbers within an entry, duplicate/invalid link IDs, and assignments to rooms not marked rented. Remove the assignment before marking a room available. Do not publish an association for an organisation or individual who has not agreed to a public listing.
 
 ## Photos
 
@@ -64,6 +74,7 @@ These third-party photographs and plan linework are not covered by the repositor
 hugo --minify
 python3 scripts/check_site.py
 python3 scripts/test_organisations.py
+python3 scripts/test_organisation_rooms.py
 python3 scripts/test_spaces.py
 npm run format:check
 ```
