@@ -246,6 +246,23 @@ a:hover {
   color: var(--burgundy);
 }
 
+.home-building-photo {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.home-building-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-building-photo figcaption {
+  padding-top: 0.75rem;
+  font-size: 0.875rem;
+  text-align: right;
+}
+
 .home-intro {
   padding-block: clamp(3rem, 7vw, 5rem);
 }

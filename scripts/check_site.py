@@ -78,7 +78,9 @@ for path in paths:
                for m in page.elements("meta")), f"{path}: missing publication guard"
     assert not page.elements("form"), f"{path}: unexpected form"
     if not path.is_relative_to(root / "spaces"):
-        assert not any(page.elements(t) for t in ["script", "img"]), path
+        assert not page.elements("script"), path
+        if path != root / "index.html":
+            assert not page.elements("img"), path
     for script in page.elements("script"):
         assert script.get("src", "").startswith("/js/spaces."), f"{path}: unexpected script"
         assert script.get("integrity"), f"{path}: script must have an integrity hash"
@@ -98,6 +100,16 @@ for path in paths:
     if path == root / "index.html":
         assert not active, "Homepage must not highlight an inner-page menu link"
         assert any("hero-section" in a.get("class", "").split() for _, a in page.tags)
+        photos = [a for a in page.elements("figure")
+                  if "home-building-photo" in a.get("class", "").split()]
+        assert len(photos) == len(page.elements("img")) == 1, "Expected one homepage building photo"
+        image = page.elements("img")[0]
+        assert image.get("srcset") and image.get("sizes"), "Homepage photo needs responsive sources"
+        assert image.get("loading") == "eager", "Don't delay the prominent homepage photo"
+        assert any(t.strip().startswith("Photo:") for t in page.text), "Missing homepage photo credit"
+        classes = [c for _, a in page.tags for c in a.get("class", "").split()]
+        assert classes.index("hero-section") < classes.index("home-building-photo") < \
+            classes.index("home-intro"), "Homepage photo must sit between hero and introduction"
     for tag, attrs in page.tags:
         for name in attrs:
             assert not name.lower().startswith("on"), f"{path}: inline event handler"

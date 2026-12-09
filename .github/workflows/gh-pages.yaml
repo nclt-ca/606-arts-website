@@ -44,6 +44,9 @@ jobs:
       - name: Check generated site
         run: python3 scripts/check_site.py
 
+      - name: Test homepage photo
+        run: python3 scripts/test_homepage.py
+
       - name: Test editable organisation lists
         run: python3 scripts/test_organisations.py
 

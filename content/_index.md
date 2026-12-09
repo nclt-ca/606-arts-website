@@ -5,6 +5,10 @@ hero:
   title: "A home for Nelson's cultural community"
   subtitle: "A shared space for artists and makers to create, learn, and connect."
   location: "606 Victoria Street, Nelson, BC"
+building_photo:
+  image: images/building/exterior.webp
+  alt: "606 Art Space's stone and timber exterior at the corner of Victoria Street in Nelson."
+  credit: "Rheagan McLade"
 intro_title: "Welcome to 606"
 featured_title: "Explore the space"
 featured_pages:

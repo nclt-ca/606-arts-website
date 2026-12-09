@@ -28,6 +28,7 @@ Local output goes to `public/`. Pushes to `main` deploy automatically via GitHub
 npm ci
 npm run format:check
 python3 scripts/check_site.py
+python3 scripts/test_homepage.py
 python3 scripts/test_organisations.py
 python3 scripts/test_spaces.py
 node --test scripts/test_space_filters.cjs
@@ -39,12 +40,12 @@ Run the content checks after building. `npm run dev` and `npm run build` also wr
 
 All page copy lives in Markdown, not templates:
 
-| File                       | Editable content                                                                                          |
-| -------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `content/_index.md`        | Hero title, subtitle and location; introduction heading and body; featured section heading and page order |
-| `content/about.md`         | About 606 and NCLT’s role                                                                                 |
-| `content/organisations.md` | Introduction, ordered organisation list (names, websites, descriptions), and closing text                 |
-| `content/visit.md`         | Location and visitor information                                                                          |
+| File                       | Editable content                                                                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `content/_index.md`        | Hero title, subtitle and location; building photo, description and credit; introduction heading and body; featured section heading and page order |
+| `content/about.md`         | About 606 and NCLT’s role                                                                                                                         |
+| `content/organisations.md` | Introduction, ordered organisation list (names, websites, descriptions), and closing text                                                         |
+| `content/visit.md`         | Location and visitor information                                                                                                                  |
 
 Each inner page has a `title`, `description`, and Markdown body. The description appears beneath its page title and in its homepage card. `menus.main.name` controls its top-menu label; `menus.main.weight` controls order. Hugo marks the current page in the navigation.
 
@@ -70,7 +71,7 @@ Add `/your-page` to `featured_pages` in `content/_index.md` if it should have a 
 ## Templates and styling
 
 - `layouts/baseof.html`: shared navigation, skip link, main landmark, and footer.
-- `layouts/home.html`: hero, introduction, and featured page cards.
+- `layouts/home.html`: hero, responsive building photo, introduction, and featured page cards.
 - `layouts/_default/single.html`: shared inner-page title, summary, and body.
 - `layouts/organisations/single.html`: organisation list between editable introductory and closing text.
 - `layouts/_partials/footer.html`: site name, location, and steward link.
@@ -82,6 +83,12 @@ Add `/your-page` to `featured_pages` in `content/_index.md` if it should have a 
 - `assets/js/spaces.js`: optional floor switching and directory filters; all maps and room links remain usable without JavaScript.
 
 The small-screen menu wraps and stays visible. It needs no JavaScript. Stylesheets, fonts, images and the directory's small enhancement script are served locally, with no third-party runtime requests, booking forms, or CMS scripts.
+
+### Homepage building photo
+
+The homepage places one uncropped exterior photograph below the pink welcome banner and above the introduction. Edit its image, alt text and photographer credit through **Homepage → Building photo** in Pages CMS. Upload building photographs to the separate **Building photos** media library; these are not room-photo assignments.
+
+`assets/images/building/exterior.webp` is a metadata-free, 2400px-wide derivative of **DSC_8390RheaganMcLadePhoto.jpg**, photo **#132** in the supplied 606 Arts Space collection. It was prepared from the 6048 × 4024 original, not a Drive preview. Credit: **Rheagan McLade**. The original remains outside the repository; the photograph is not covered by the repository's MIT licence. Hugo generates 640px, 1280px and 2400px WebP versions, with explicit dimensions and no third-party image requests. The image keeps its natural proportions on mobile and needs no JavaScript.
 
 ### Brand implementation
 

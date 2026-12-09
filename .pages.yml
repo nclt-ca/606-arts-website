@@ -1,5 +1,9 @@
 # Edit on main. Each save triggers publication to the live website.
 media:
+  - name: building-photos
+    label: Building photos
+    input: assets/images/building
+    output: images/building
   - name: space-photos
     label: Space photos
     input: assets/images/spaces
@@ -24,7 +28,7 @@ components:
     type: rich-text
     description: Use headings, lists, and links. Leave existing source notes in place.
     options:
-      # Images aren't part of the current site design.
+      # Use the dedicated photo fields rather than inline body images.
       media: false
 
 content:
@@ -58,6 +62,26 @@ content:
             label: Address
             type: string
             description: Also shown in the footer on every page.
+      - name: building_photo
+        label: Building photo
+        type: object
+        required: true
+        description: Shown below the welcome banner, without cropping or text over the photo.
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              media: building-photos
+          - name: alt
+            label: Image description
+            type: string
+            required: true
+          - name: credit
+            label: Photographer credit
+            type: string
+            required: true
       - name: intro_title
         label: Introduction heading
         type: string

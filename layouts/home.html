@@ -9,6 +9,42 @@
     </div>
   </section>
 
+  {{ with .Params.building_photo }}
+    {{ if not (and .image .alt .credit) }}
+      {{ errorf "Homepage building_photo requires image, alt and credit" }}
+    {{ end }}
+    {{ $photo := . }}
+    {{ with resources.Get (strings.TrimPrefix "/" .image) }}
+      {{ if not (in (slice "jpeg" "png" "webp") .MediaType.SubType) }}
+        {{ errorf "Homepage building_photo must reference an existing JPEG, PNG or WebP image" }}
+      {{ else }}
+        {{ $small := .Resize "640x webp" }}
+        {{ $medium := .Resize "1280x webp" }}
+        {{ $large := .Resize "2400x webp" }}
+        <figure class="home-building-photo">
+          <img
+            src="{{ $medium.RelPermalink }}"
+            srcset="
+              {{ $small.RelPermalink }}  640w,
+              {{ $medium.RelPermalink }} 1280w,
+              {{ $large.RelPermalink }} 2400w
+            "
+            sizes="(min-width: 90rem) 1440px, 100vw"
+            width="{{ $large.Width }}"
+            height="{{ $large.Height }}"
+            alt="{{ $photo.alt }}"
+            loading="eager"
+            decoding="async"
+          />
+          <figcaption class="site-container">Photo: {{ $photo.credit }}</figcaption>
+        </figure>
+      {{ end }}
+    {{ else }}
+      {{ errorf "Homepage building_photo must reference an existing JPEG, PNG or WebP image" }}
+    {{ end }}
+  {{ end }}
+
+
   <div class="site-container">
     {{ if .Content }}
       <section class="home-intro prose" aria-labelledby="intro-title">
