@@ -1,6 +1,6 @@
 ---
 title: "Organisations at 606"
-description: "Get to know the independent organisations that share the space."
+description: "Get to know the organisations, artists and practitioners who share the space."
 type: organisations
 menus:
   main:
@@ -13,9 +13,17 @@ organisations:
   - name: "Nearside Arts"
     website: "https://www.nearsidearts.org/"
     description: "for information about its activities and programmes."
+  - name: "Kootenay Regional Arts Council"
+    website: "https://www.wkartscouncil.com/"
+  - name: "Rachel Krause — co-therapist at Root & Reclaim Art Therapy"
+    website: "https://www.psychologytoday.com/ca/therapists/rachel-krause-nelson-bc/1596892"
+  - name: "Sheleigh Peers Fibre Arts"
+    website: "http://www.sheleighpeers.com/"
+  - name: "Zen Art Studio"
+    website: "http://zenartstudio.ca/"
 closing_text: "Interested in visiting or becoming a tenant? Our [Find us page](/visit/) has the address and contact details."
 ---
 
-606 Art Space is home to independent organisations with their own activities and programmes.
+606 Art Space is home to independent organisations, artists and practitioners.
 
-<!-- Source: these organisations are named in ../website/content/606.md. This is not a newly verified or exhaustive tenant list. Verify before publication. -->
+<!-- The original KSA and Nearside listings came from the public NCLT site. Additional entries use NCLT-supplied names and website links only. This is not an exhaustive tenant list. -->
