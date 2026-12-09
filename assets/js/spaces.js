@@ -31,6 +31,7 @@
   const floor = document.querySelector("#filter-floor");
   const status = document.querySelector("#filter-status");
   const term = document.querySelector("#filter-term");
+  const inputs = { floor, status, term };
   const count = document.querySelector("[data-space-results]");
   const empty = document.querySelector("[data-space-empty]");
   const filter = () => {
@@ -46,11 +47,29 @@
     count.textContent = `Showing ${visible} of ${cards.length} spaces.`;
     empty.hidden = visible !== 0;
   };
-  for (const input of [floor, status, term]) input.addEventListener("change", filter);
-  controls.querySelector("[data-reset-filters]").addEventListener("click", () => {
-    for (const input of [floor, status, term]) input.value = "all";
+  const readFilters = () => {
+    const params = new URL(window.location.href).searchParams;
+    for (const [name, input] of Object.entries(inputs)) {
+      const value = params.get(name);
+      input.value = [...input.options].some((option) => option.value === value) ? value : "all";
+    }
     filter();
+  };
+  const updateFilters = () => {
+    const url = new URL(window.location.href);
+    for (const [name, input] of Object.entries(inputs)) {
+      if (input.value === "all") url.searchParams.delete(name);
+      else url.searchParams.set(name, input.value);
+    }
+    if (url.href !== window.location.href) history.pushState(null, "", url.href);
+    filter();
+  };
+  for (const input of Object.values(inputs)) input.addEventListener("change", updateFilters);
+  controls.querySelector("[data-reset-filters]").addEventListener("click", () => {
+    for (const input of Object.values(inputs)) input.value = "all";
+    updateFilters();
   });
+  window.addEventListener("popstate", readFilters);
+  readFilters();
   controls.hidden = false;
-  filter();
 })();

@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from urllib.parse import parse_qs, urlsplit
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -78,6 +79,19 @@ class SpaceTests(unittest.TestCase):
                 self.assertTrue(any(a.get("href", "").startswith("mailto:hello@nclt.ca")
                                     for a in page.elements("a")))
         self.assertFalse(overview.elements("form"), "No booking form in the directory")
+
+    def test_summary_links_filter_available_spaces_by_rental_type(self):
+        output, _ = self.build()
+        overview = Page(output / "spaces/index.html")
+        links = [a for a in overview.elements("a")
+                 if urlsplit(a.get("href", "")).query]
+        for term in ("long-term", "short-term"):
+            self.assertTrue(any(
+                parse_qs(urlsplit(link["href"]).query) ==
+                {"status": ["available"], "term": [term]} and
+                urlsplit(link["href"]).fragment == "directory"
+                for link in links
+            ), f"Missing available {term} summary link")
 
     def test_status_and_term_edits_update_map_card_and_detail(self):
         output, _ = self.build({"name": "Updated studio", "rental_status": "rented",

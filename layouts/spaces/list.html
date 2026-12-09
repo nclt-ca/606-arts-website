@@ -9,11 +9,11 @@
       <h1 id="page-title">Find your space<br />at 606.</h1>
       <div class="spaces-introduction">{{ .Content }}</div>
       <div class="spaces-summary" aria-label="Rental options">
-        <a href="#directory"
+        <a href="?status=available&amp;term=long-term#directory"
           ><strong>{{ len $long }}</strong> long-term spaces available
           <span aria-hidden="true">↗</span></a
         >
-        <a href="#directory"
+        <a href="?status=available&amp;term=short-term#directory"
           ><strong>{{ len $short }}</strong> short-term spaces to enquire about
           <span aria-hidden="true">↗</span></a
         >

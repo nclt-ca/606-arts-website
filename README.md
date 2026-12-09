@@ -30,6 +30,7 @@ npm run format:check
 python3 scripts/check_site.py
 python3 scripts/test_organisations.py
 python3 scripts/test_spaces.py
+node --test scripts/test_space_filters.cjs
 ```
 
 Run the content checks after building. `npm run dev` and `npm run build` also wrap Hugo, but need the correct `hugo` binary on your PATH. There is no `justfile`.
@@ -96,7 +97,7 @@ The Donate button is intentionally hidden until a working donation destination i
 
 ## Space directory
 
-`/spaces/` combines three clickable floor plans with a filterable list. Each listed room has an address such as `/spaces/311/`, an enquiry link to `hello@nclt.ca`, and a location highlighted on its floor plan. Status and rental type are separate fields, shared by the map, cards and room pages; do not edit copies of the same information in templates.
+`/spaces/` combines three clickable floor plans with a filterable list. Filters read and update the `floor`, `status`, and `term` query parameters, so filtered lists can be bookmarked or shared (for example, `/spaces/?status=available&term=long-term#directory`). Reset clears those parameters; Back and Forward restore previous filters. Each listed room has an address such as `/spaces/311/`, an enquiry link to `hello@nclt.ca`, and a location highlighted on its floor plan. Status and rental type are separate fields, shared by the map, cards and room pages; do not edit copies of the same information in templates.
 
 The initial draft has 30 mapped rooms. Matt confirmed 106, 107, 108 and 110 as available long-term; 114, 300 and 311 as short-term, with dates by enquiry; and the other rentable rooms as rented long-term. Future status changes are normal editorial changes and are not blocked by tests. No prices, booking calendar, or tenant identities are published.
 

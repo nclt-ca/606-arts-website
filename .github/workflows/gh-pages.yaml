@@ -48,7 +48,9 @@ jobs:
         run: python3 scripts/test_organisations.py
 
       - name: Test space directory
-        run: python3 scripts/test_spaces.py
+        run: |
+          python3 scripts/test_spaces.py
+          node --test scripts/test_space_filters.cjs
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
