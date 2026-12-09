@@ -88,7 +88,8 @@ for path in paths:
     assert "Edit this site" in footer_text, f"{path}: missing editor link label"
     acknowledgement = (
         "We are committed to decolonization, acknowledging that this land we call home is the "
-        "traditional unceded territory of the Ktunaxa Nation, Sn̓ʕaýckstx (Sinixt) Nation, and Syilx Peoples."
+        "traditional unceded territory of the Ktunaxa Nation, Sn̓ʕaýckstx (Sinixt) Nation, "
+        "and Syilx Okanagan Peoples. We also recognize the Métis people who call this region home."
     )
     assert acknowledgement in footer_text, f"{path}: missing land acknowledgement or Indigenous spelling"
     assert any(a.get("href") == "#main" for a in page.elements("a")), path
