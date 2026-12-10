@@ -78,6 +78,12 @@ assert re.search(r'--font-brand\s*:\s*[\'\"]?Area[\'\"]?\s*,\s*Arial\s*,\s*sans-
 
 paths = sorted(root.rglob("*.html"))
 for path in paths:
+    if path.is_relative_to(root / "budget"):
+        # Standalone, password-protected budget model (see docs/budget.md), not a site page:
+        # it only needs the publication guard.
+        assert any(m.get("name") == "robots" and m.get("content") == "noindex, nofollow"
+                   for m in Page(path).elements("meta")), f"{path}: missing publication guard"
+        continue
     page = Page(path)
     assert len(page.elements("h1")) == 1, f"{path}: expected one H1"
     assert len(page.elements("main")) == 1, f"{path}: expected one main landmark"
