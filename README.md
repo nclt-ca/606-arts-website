@@ -8,6 +8,8 @@ The homepage introduces the space and links to Spaces, About, Organisations, and
 
 Internal briefs and planning notes are kept locally and excluded from this public repository.
 
+The password-protected budget model at `/budget/` is a standalone page; see [the budget page guide](docs/budget.md).
+
 ## Preview and build
 
 Requires **Hugo Extended 0.152.2**, with LibSass support, matching the pinned CI version:

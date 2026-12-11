@@ -5,3 +5,6 @@ node_modules/
 assets/vendor/
 # Preserve the original implementation brief verbatim.
 TODO.md
+
+# Encrypted, generated page (docs/budget.md).
+static/budget/
