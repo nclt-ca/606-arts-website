@@ -106,6 +106,9 @@ class SpaceTests(unittest.TestCase):
             # 304 wraps around the stairwell recesses, not into the little room.
             (301, 268, "304"), (337, 297, "304"), (300, 355, "304"),
             (335, 270, None), (335, 321, None), (331, 351, None), (258, 355, None),
+            # 310 includes the angled entry and threshold, not the hall or 311.
+            (533, 434, "310"), (522, 447, "310"), (548, 470, "310"),
+            (533, 426, None), (550, 434, None), (510, 447, "311"),
             # 314 extends above the old rectangle, but not into the corridor.
             (170, 395, "314"), (95, 401, "314"), (72, 397, None),
         ])
