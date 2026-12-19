@@ -85,6 +85,21 @@ class SpaceTests(unittest.TestCase):
                            if contains(geometry["points"], x, y)]
                 self.assertEqual(matches, [expected] if expected else [])
 
+    def test_lower_studios_follow_walls_and_exclude_adjacent_rooms(self):
+        self.assert_map_points("lower", [
+            # 100 extends past the sinks and double doors to the outside wall.
+            (155, 218, "100"), (211, 272, "100"), (271, 170, "100"),
+            (340, 149, "100"), (452, 164, "100"), (456, 271, "100"),
+            (320, 154, "100"), (347, 131, None), (409, 143, None),
+            (170, 254, None), (132, 216, "104"), (72, 217, "105"),
+            # 108 follows the diagonal up to the doorway, not into the side rooms.
+            (294, 298, "108"), (308, 321, "108"), (271, 345, "108"),
+            (269, 395, "108"), (367, 331, "108"), (326, 303, None),
+            (405, 367, None), (244, 345, "106"), (431, 482, None),
+            # 110 spans both side walls without covering the stairs or hallway.
+            (338, 625, "110"), (444, 625, "110"), (330, 625, None), (365, 578, None),
+        ])
+
     def test_main_office_outlines_include_door_side_floor_areas(self):
         self.assert_map_points("main", [
             (660, 750, "221"), (715, 710, "221"),
