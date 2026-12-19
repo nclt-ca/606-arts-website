@@ -48,6 +48,8 @@ Creating, renaming, and deleting pages are disabled in these forms. Image upload
 
 Open **Space directory**, select a room, and edit **Rental status** (Available or Rented) and **Rental type** (Short-term or Long-term) separately. Saving updates the directory card, map colour/label, and room page together. Short-term availability is by enquiry, not a promise that every date is free. All enquiries go to `hello@nclt.ca`. There are no price or booking fields yet.
 
+Enter **Room size (sq ft)** as a whole number without units or commas. Leave it blank if the inventory gives no individual size for that room.
+
 Keep **Details still being reviewed** enabled until the name, description and features have been checked. Photo placeholders disappear when valid room photos are assigned. A site maintainer must resolve disputed numbering, change floor-plan geometry, or add new rooms; see [the space directory guide](spaces.md).
 
 Menu labels and order, templates, styling, deployment, and site settings are not exposed. `settings.content.merge: true` preserves front matter not described by the forms, including the existing `menus` values. This is a simpler editing interface, not a restriction on people who already have GitHub write access.

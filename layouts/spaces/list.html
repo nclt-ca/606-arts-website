@@ -74,7 +74,7 @@
               <li>
                 <a href="{{ .RelPermalink }}"
                   ><span class="quick-room">{{ .Params.room }}</span
-                  ><span>{{ .Params.name }}<small>{{ .Params.floor | title }} floor</small></span
+                  ><span>{{ .Params.name }}<small>{{ partial "space-floor.html" . }}</small></span
                   ><span aria-hidden="true">↗</span></a
                 >
               </li>
@@ -86,7 +86,7 @@
               <li>
                 <a href="{{ .RelPermalink }}"
                   ><span class="quick-room">{{ .Params.room }}</span
-                  ><span>{{ .Params.name }}<small>{{ .Params.floor | title }} floor</small></span
+                  ><span>{{ .Params.name }}<small>{{ partial "space-floor.html" . }}</small></span
                   ><span aria-hidden="true">↗</span></a
                 >
               </li>
@@ -147,7 +147,7 @@
           >
             <div class="space-card-top">
               <p class="space-number" aria-label="Room {{ .Params.room }}">{{ .Params.room }}</p>
-              <span class="space-floor">{{ .Params.floor | title }} floor</span>
+              <span class="space-floor">{{ partial "space-floor.html" . }}</span>
             </div>
             {{ partial "space-tags.html" . }}
             <h3>

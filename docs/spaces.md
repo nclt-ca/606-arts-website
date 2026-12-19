@@ -4,11 +4,12 @@ The directory is a draft for review, not an online booking system. It includes a
 
 ## Content and maps
 
-Each file in `content/spaces/`, except `_index.md`, is a room page. Its filename defines the address; `311.md` becomes `/spaces/311/`. The front matter stores `room`, `name`, `floor`, `rental_status`, `rental_term`, `features`, `photos` and `draft_details`. The body is the room description. The overview, map, cards and room page all read the same room records.
+Each file in `content/spaces/`, except `_index.md`, is a room page. Its filename defines the address; `311.md` becomes `/spaces/311/`. The front matter stores `room`, `name`, `floor`, `area_sq_ft`, `rental_status`, `rental_term`, `features`, `photos` and `draft_details`. The body is the room description. The overview, map, cards and room page all read the same room records.
 
 - `rental_status`: `available` or `rented`.
 - `rental_term`: `short-term` or `long-term`.
 - `floor`: `lower`, `main` or `upper`.
+- `area_sq_ft`: the room’s area in whole square feet, or `null` if unknown. The available spaces list, directory card and room page omit unknown sizes.
 - `photos`: a list of image objects, or `[]` until matches are confirmed.
 - `draft_details`: show a review note while room details are provisional.
 
@@ -22,7 +23,9 @@ The three floor controls and directory filters are progressive enhancements. Wit
 
 The directory includes 31 mapped rooms, excluding service/circulation areas. The jewellery studio is confirmed as **304B** by the studio proposals and numbered floor plan: the upper-left room above 304 and immediately left of 305. Matt confirmed it should be shown as rented, not available. It is listed separately from 304 and the small 304A IT room; conditional proposals for neighbouring rooms do not change those rooms' listings. The inventory's conflicting 304A studio label has not been silently corrected. Other unmapped rentable areas can be added after their identities and locations are reviewed.
 
-Descriptions are plain-language adaptations of the supplied inventory's physical-use fields. They are not claims about permitted uses, current equipment condition or accessibility. Exact areas, electrical specifications and independent-entry claims are omitted from this draft. In particular, independent entry is not a wheelchair-accessibility assessment. Only public, opted-in organisation/professional names are associated with confirmed rooms. Private contacts, prices and lease data are not included.
+Room sizes come from **New Sq Ft** on the December 2026 inventory’s **New Rental Area** tab. Matt confirmed the jewellery studio entry labelled 304A belongs to 304B (451 sq ft) and the 98 sq ft entry belongs to 305. Never assign a combined rental area to an individual room.
+
+Descriptions are plain-language adaptations of the supplied inventory's physical-use fields. They are not claims about permitted uses, current equipment condition or accessibility. This draft omits electrical specifications and independent-entry claims. In particular, independent entry is not a wheelchair-accessibility assessment. Only public, opted-in organisation/professional names are associated with confirmed rooms. Private contacts, prices and lease data are not included.
 
 Matt's direct availability and rental-type instructions override contradictory spreadsheet classifications. The current status is ordinary editable content, not hardcoded in a map or locked by tests.
 

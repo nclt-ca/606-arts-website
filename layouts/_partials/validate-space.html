@@ -7,6 +7,9 @@
 {{ if not (in (slice "short-term" "long-term") .Params.rental_term) }}
   {{ errorf "%s: rental_term must be short-term or long-term" .File.Path }}
 {{ end }}
+{{ if and (ne .Params.area_sq_ft nil) (not (findRE `^[1-9][0-9]*$` (printf "%v" .Params.area_sq_ft))) }}
+  {{ errorf "%s: area_sq_ft must be a positive whole number" .File.Path }}
+{{ end }}
 {{ $floors := where site.Data.floors "id" .Params.floor }}
 {{ if ne (len $floors) 1 }}
   {{ errorf "%s: floor must be lower, main or upper" .File.Path }}

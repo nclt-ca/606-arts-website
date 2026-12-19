@@ -222,6 +222,13 @@ content:
               label: Main floor
             - value: upper
               label: Upper floor
+      - name: area_sq_ft
+        label: Room size (sq ft)
+        type: number
+        description: Enter whole square feet for this room only. Leave blank if the inventory gives only a combined area.
+        options:
+          min: 1
+          step: 1
       - name: rental_status
         label: Rental status
         type: select

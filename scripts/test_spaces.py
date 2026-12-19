@@ -62,11 +62,10 @@ class SpaceTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
         return output, result
 
-    def test_main_office_outlines_include_door_side_floor_areas(self):
-        # Coordinates are relative to the cropped main-floor plan. These
-        # points are inside the enclosing walls, not just the old label boxes.
+    def assert_map_points(self, floor_id, cases):
+        # Coordinates are relative to the cropped floor plan.
         floor = next(f for f in json.loads((ROOT / "data/floors.json").read_text())
-                     if f["id"] == "main")
+                     if f["id"] == floor_id)
 
         def contains(points, x, y):
             vertices = [tuple(map(float, point.split(","))) for point in points.split()]
@@ -80,17 +79,36 @@ class SpaceTests(unittest.TestCase):
                 previous = current
             return inside
 
-        for x, y, expected in [
+        for x, y, expected in cases:
+            with self.subTest(floor=floor_id, point=(x, y)):
+                matches = [number for number, geometry in floor["rooms"].items()
+                           if contains(geometry["points"], x, y)]
+                self.assertEqual(matches, [expected] if expected else [])
+
+    def test_main_office_outlines_include_door_side_floor_areas(self):
+        self.assert_map_points("main", [
             (660, 750, "221"), (715, 710, "221"),
             (675, 815, "222"), (675, 855, "222"),
             (655, 900, "223"),
             (620, 850, "224"), (590, 900, "224"),
             (658, 820, None), (655, 850, None),
-        ]:
-            with self.subTest(point=(x, y)):
-                matches = [number for number, geometry in floor["rooms"].items()
-                           if contains(geometry["points"], x, y)]
-                self.assertEqual(matches, [expected] if expected else [])
+        ])
+
+    def test_upper_studios_follow_walls_and_exclude_adjacent_spaces(self):
+        self.assert_map_points("upper", [
+            # 300 extends from the 304B door to the angled 300A doorway.
+            (219, 109, "300"), (255, 127, "300"), (370, 93, "300"), (475, 96, "300"),
+            (211, 109, "304B"), (255, 137, "304"), (370, 82, "302"),
+            (525, 99, "300A"), (481, 119, "300A"),
+            # 301 and 302 include their sinks, but not the dividing wall.
+            (456, 52, "301"), (449, 52, None), (443, 52, "302"),
+            (353, 52, "302"), (347, 52, None), (342, 52, "303"),
+            # 304 wraps around the stairwell recesses, not into the little room.
+            (301, 268, "304"), (337, 297, "304"), (300, 355, "304"),
+            (335, 270, None), (335, 321, None), (331, 351, None), (258, 355, None),
+            # 314 extends above the old rectangle, but not into the corridor.
+            (170, 395, "314"), (95, 401, "314"), (72, 397, None),
+        ])
 
     def test_every_listed_space_has_a_page_and_map_link(self):
         output, _ = self.build()
@@ -170,6 +188,27 @@ class SpaceTests(unittest.TestCase):
         self.assertIn("Edited description for this space.", text)
         self.assertNotIn("preferred dates", text)
         self.assertNotIn("Enquire about this space", text)
+
+    def test_room_size_on_directory_card_and_detail(self):
+        for area, expected in [(1234, "1,234 sq ft"), (None, None)]:
+            with self.subTest(area=area):
+                output, _ = self.build({"area_sq_ft": area})
+                overview = (output / "spaces/index.html").read_text()
+                card = overview.split('aria-label="Room 311"', 1)[1].split("</article>", 1)[0]
+                detail = Page(output / "spaces/311/index.html")
+                if expected:
+                    self.assertIn(expected, card)
+                    self.assertIn("Room size", detail.text)
+                    self.assertIn(expected, detail.text)
+                else:
+                    self.assertNotIn("sq ft", card)
+                    self.assertNotIn("Room size", detail.text)
+
+    def test_invalid_room_size_is_rejected(self):
+        for area in [0, -10, 1.5, "10 sq ft"]:
+            with self.subTest(area=area):
+                _, result = self.build({"area_sq_ft": area}, success=False)
+                self.assertIn("area_sq_ft must be a positive whole number", result.stdout + result.stderr)
 
     def test_photo_and_plain_text_fields(self):
         attack = '<img src="x" onerror="alert(1)">'

@@ -63,6 +63,12 @@
             <dt>Floor</dt>
             <dd>{{ $floor.name }}</dd>
           </div>
+          {{ with .Params.area_sq_ft }}
+            <div>
+              <dt>Room size</dt>
+              <dd>{{ lang.FormatNumber 0 . }} sq ft</dd>
+            </div>
+          {{ end }}
           <div>
             <dt>Rental type</dt>
             <dd>
